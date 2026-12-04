@@ -1,0 +1,86 @@
+[
+  {
+    "index": 0,
+    "nameJa": "ワカクサ本島",
+    "favoriteTypes": [],
+    "expert": false,
+    "random": true
+  },
+  {
+    "index": 1,
+    "nameJa": "シアンの砂浜",
+    "favoriteTypes": [
+      "water",
+      "fairy",
+      "flying"
+    ],
+    "expert": false
+  },
+  {
+    "index": 2,
+    "nameJa": "トープ洞窟",
+    "favoriteTypes": [
+      "ground",
+      "fire",
+      "rock"
+    ],
+    "expert": false
+  },
+  {
+    "index": 3,
+    "nameJa": "ウノハナ雪原",
+    "favoriteTypes": [
+      "ice",
+      "normal",
+      "dark"
+    ],
+    "expert": false
+  },
+  {
+    "index": 4,
+    "nameJa": "ラピスラズリ湖畔",
+    "favoriteTypes": [
+      "grass",
+      "psychic",
+      "fighting"
+    ],
+    "expert": false
+  },
+  {
+    "index": 5,
+    "nameJa": "ゴールド旧発電所",
+    "favoriteTypes": [
+      "electric",
+      "ghost",
+      "steel"
+    ],
+    "expert": false
+  },
+  {
+    "index": 6,
+    "nameJa": "アンバー渓谷",
+    "favoriteTypes": [
+      "poison",
+      "bug",
+      "dragon"
+    ],
+    "expert": false
+  },
+  {
+    "index": 7,
+    "nameJa": "ワカクサ本島 EX",
+    "favoriteTypes": [],
+    "expert": true,
+    "random": true
+  },
+  {
+    "index": 8,
+    "nameJa": "シアンの砂浜 EX",
+    "favoriteTypes": [
+      "water",
+      "fairy",
+      "flying"
+    ],
+    "expert": true
+  }
+]

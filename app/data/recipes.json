@@ -1,0 +1,1867 @@
+[
+  {
+    "key": "MIXED_CURRY",
+    "genre": "curry",
+    "nameEn": "Mixed Curry",
+    "nameJa": "ごちゃまぜカレー",
+    "bonusPct": 0.0,
+    "ingredients": [],
+    "total": 0,
+    "baseEnergy": 0
+  },
+  {
+    "key": "FANCY_APPLE_CURRY",
+    "genre": "curry",
+    "nameEn": "Fancy Apple Curry",
+    "nameJa": "とくせんリンゴカレー",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 7
+      }
+    ],
+    "total": 7,
+    "baseEnergy": 748
+  },
+  {
+    "key": "SIMPLE_CHOWDER",
+    "genre": "curry",
+    "nameEn": "Simple Chowder",
+    "nameJa": "たんじゅんホワイトシチュー",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 7
+      }
+    ],
+    "total": 7,
+    "baseEnergy": 814
+  },
+  {
+    "key": "MILD_HONEY_CURRY",
+    "genre": "curry",
+    "nameEn": "Mild Honey Curry",
+    "nameJa": "ハニーカレー",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 7
+      }
+    ],
+    "total": 7,
+    "baseEnergy": 839
+  },
+  {
+    "key": "BEANBURGER_CURRY",
+    "genre": "curry",
+    "nameEn": "Beanburger Curry",
+    "nameJa": "マメバーグカレー",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "sausage",
+        "amount": 7
+      }
+    ],
+    "total": 7,
+    "baseEnergy": 856
+  },
+  {
+    "key": "HEARTY_CHEESEBURGER_CURRY",
+    "genre": "curry",
+    "nameEn": "Hearty Cheeseburger Curry",
+    "nameJa": "満腹チーズバーグカレー",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 8
+      },
+      {
+        "key": "sausage",
+        "amount": 8
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 1910
+  },
+  {
+    "key": "DROUGHT_KATSU_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Drought\" Katsu Curry",
+    "nameJa": "ひでりカツレツカレー",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "sausage",
+        "amount": 10
+      },
+      {
+        "key": "oil",
+        "amount": 5
+      }
+    ],
+    "total": 15,
+    "baseEnergy": 1942
+  },
+  {
+    "key": "SOLAR_POWER_TOMATO_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Solar Power\" Tomato Curry",
+    "nameJa": "サンパワートマトカレー",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "tomato",
+        "amount": 10
+      },
+      {
+        "key": "herb",
+        "amount": 5
+      }
+    ],
+    "total": 15,
+    "baseEnergy": 2078
+  },
+  {
+    "key": "MELTY_OMELETTE_CURRY",
+    "genre": "curry",
+    "nameEn": "Melty Omelette Curry",
+    "nameJa": "とけるオムカレー",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "egg",
+        "amount": 10
+      },
+      {
+        "key": "tomato",
+        "amount": 6
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 2150
+  },
+  {
+    "key": "SOFT_POTATO_CHOWDER",
+    "genre": "curry",
+    "nameEn": "Soft Potato Chowder",
+    "nameJa": "ほっこりホワイトシチュー",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 10
+      },
+      {
+        "key": "potato",
+        "amount": 8
+      },
+      {
+        "key": "mushroom",
+        "amount": 4
+      }
+    ],
+    "total": 22,
+    "baseEnergy": 3181
+  },
+  {
+    "key": "BULK_UP_BEAN_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Bulk Up\" Bean Curry",
+    "nameJa": "ビルドアップマメカレー",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 12
+      },
+      {
+        "key": "sausage",
+        "amount": 6
+      },
+      {
+        "key": "herb",
+        "amount": 4
+      },
+      {
+        "key": "egg",
+        "amount": 4
+      }
+    ],
+    "total": 26,
+    "baseEnergy": 3372
+  },
+  {
+    "key": "SPORE_MUSHROOM_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Spore\" Mushroom Curry",
+    "nameJa": "キノコのほうしカレー",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "mushroom",
+        "amount": 14
+      },
+      {
+        "key": "potato",
+        "amount": 9
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 4162
+  },
+  {
+    "key": "EGG_BOMB_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Egg Bomb\" Curry",
+    "nameJa": "おやこあいカレー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 12
+      },
+      {
+        "key": "apple",
+        "amount": 11
+      },
+      {
+        "key": "egg",
+        "amount": 8
+      },
+      {
+        "key": "potato",
+        "amount": 4
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 4523
+  },
+  {
+    "key": "LIMBER_CORN_STEW",
+    "genre": "curry",
+    "nameEn": "\"Limber\" Corn Stew",
+    "nameJa": "じゅうなんコーンシチュー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "corn",
+        "amount": 14
+      },
+      {
+        "key": "milk",
+        "amount": 8
+      },
+      {
+        "key": "potato",
+        "amount": 8
+      }
+    ],
+    "total": 30,
+    "baseEnergy": 4670
+  },
+  {
+    "key": "DIZZY_PUNCH_SPICY_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Dizzy Punch\" Spicy Curry",
+    "nameJa": "ピヨピヨパンチ辛口カレー",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "coffee",
+        "amount": 11
+      },
+      {
+        "key": "herb",
+        "amount": 11
+      },
+      {
+        "key": "honey",
+        "amount": 11
+      }
+    ],
+    "total": 33,
+    "baseEnergy": 5702
+  },
+  {
+    "key": "SPICY_LEEK_CURRY",
+    "genre": "curry",
+    "nameEn": "Spicy Leek Curry",
+    "nameJa": "からくちネギもりカレー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "leek",
+        "amount": 14
+      },
+      {
+        "key": "ginger",
+        "amount": 10
+      },
+      {
+        "key": "herb",
+        "amount": 8
+      }
+    ],
+    "total": 32,
+    "baseEnergy": 5900
+  },
+  {
+    "key": "NINJA_CURRY",
+    "genre": "curry",
+    "nameEn": "Ninja Curry",
+    "nameJa": "ニンジャカレー",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 24
+      },
+      {
+        "key": "sausage",
+        "amount": 9
+      },
+      {
+        "key": "leek",
+        "amount": 12
+      },
+      {
+        "key": "mushroom",
+        "amount": 5
+      }
+    ],
+    "total": 50,
+    "baseEnergy": 9445
+  },
+  {
+    "key": "GRILLED_TAIL_CURRY",
+    "genre": "curry",
+    "nameEn": "Grilled Tail Curry",
+    "nameJa": "あぶりテールカレー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "tail",
+        "amount": 8
+      },
+      {
+        "key": "herb",
+        "amount": 25
+      }
+    ],
+    "total": 33,
+    "baseEnergy": 7483
+  },
+  {
+    "key": "DREAM_EATER_BUTTER_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Dream Eater\" Butter Curry",
+    "nameJa": "ぜったいねむりバターカレー",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "potato",
+        "amount": 18
+      },
+      {
+        "key": "tomato",
+        "amount": 15
+      },
+      {
+        "key": "cacao",
+        "amount": 12
+      },
+      {
+        "key": "milk",
+        "amount": 10
+      }
+    ],
+    "total": 55,
+    "baseEnergy": 9010
+  },
+  {
+    "key": "INFERNO_CORN_KEEMA_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Inferno\" Corn Keema Curry",
+    "nameJa": "れんごくコーンキーマカレー",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "herb",
+        "amount": 27
+      },
+      {
+        "key": "sausage",
+        "amount": 24
+      },
+      {
+        "key": "corn",
+        "amount": 14
+      },
+      {
+        "key": "ginger",
+        "amount": 12
+      }
+    ],
+    "total": 77,
+    "baseEnergy": 13690
+  },
+  {
+    "key": "HIDDEN_POWER_PERK_UP_STEW",
+    "genre": "curry",
+    "nameEn": "\"Hidden Power\" Perk-Up Stew",
+    "nameJa": "めざめるパワーシチュー",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 28
+      },
+      {
+        "key": "tomato",
+        "amount": 25
+      },
+      {
+        "key": "mushroom",
+        "amount": 23
+      },
+      {
+        "key": "coffee",
+        "amount": 16
+      }
+    ],
+    "total": 92,
+    "baseEnergy": 19061
+  },
+  {
+    "key": "CUT_SUKIYAKI_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Cut\" Sukiyaki Curry",
+    "nameJa": "いあいぎりすき焼きカレー",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "leek",
+        "amount": 27
+      },
+      {
+        "key": "sausage",
+        "amount": 26
+      },
+      {
+        "key": "honey",
+        "amount": 26
+      },
+      {
+        "key": "egg",
+        "amount": 22
+      }
+    ],
+    "total": 101,
+    "baseEnergy": 20655
+  },
+  {
+    "key": "ROLE_PLAY_PUMPKABOO_STEW",
+    "genre": "curry",
+    "nameEn": "\"Role Play\" Pumpkaboo Stew",
+    "nameJa": "なりきりバケッチャシチュー",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "pumpkin",
+        "amount": 10
+      },
+      {
+        "key": "sausage",
+        "amount": 16
+      },
+      {
+        "key": "potato",
+        "amount": 18
+      },
+      {
+        "key": "mushroom",
+        "amount": 25
+      }
+    ],
+    "total": 69,
+    "baseEnergy": 15621
+  },
+  {
+    "key": "OVERGROW_AVOCADO_GRATIN",
+    "genre": "curry",
+    "nameEn": "\"Overgrow\" Avocado Gratin",
+    "nameJa": "しんりょくアボカドグラタン",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "avocado",
+        "amount": 22
+      },
+      {
+        "key": "potato",
+        "amount": 20
+      },
+      {
+        "key": "milk",
+        "amount": 41
+      },
+      {
+        "key": "oil",
+        "amount": 32
+      }
+    ],
+    "total": 115,
+    "baseEnergy": 24803
+  },
+  {
+    "key": "GREENGRASS_CURRY_BUN",
+    "genre": "curry",
+    "nameEn": "Greengrass Curry Bun",
+    "nameJa": "ワカクサカレーパン",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "ginger",
+        "amount": 20
+      },
+      {
+        "key": "herb",
+        "amount": 20
+      },
+      {
+        "key": "soy",
+        "amount": 8
+      },
+      {
+        "key": "oil",
+        "amount": 15
+      }
+    ],
+    "total": 63,
+    "baseEnergy": 10945
+  },
+  {
+    "key": "BOUNCE_CURRY_UDON",
+    "genre": "curry",
+    "nameEn": "\"Bounce\" Curry Udon",
+    "nameJa": "とびはねるカレーうどん",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "ginger",
+        "amount": 39
+      },
+      {
+        "key": "mushroom",
+        "amount": 31
+      },
+      {
+        "key": "herb",
+        "amount": 22
+      },
+      {
+        "key": "sausage",
+        "amount": 20
+      }
+    ],
+    "total": 112,
+    "baseEnergy": 25539
+  },
+  {
+    "key": "SEED_BOMB_NAAN_CURRY",
+    "genre": "curry",
+    "nameEn": "\"Seed Bomb\" Naan and Curry",
+    "nameJa": "タネばくだんナンカレー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "nuts",
+        "amount": 15
+      },
+      {
+        "key": "pumpkin",
+        "amount": 12
+      },
+      {
+        "key": "corn",
+        "amount": 12
+      }
+    ],
+    "total": 39,
+    "baseEnergy": 7950
+  },
+  {
+    "key": "MIXED_SALAD",
+    "genre": "salad",
+    "nameEn": "Mixed Salad",
+    "nameJa": "ごちゃまぜサラダ",
+    "bonusPct": 0.0,
+    "ingredients": [],
+    "total": 0,
+    "baseEnergy": 0
+  },
+  {
+    "key": "FANCY_APPLE_SALAD",
+    "genre": "salad",
+    "nameEn": "Fancy Apple Salad",
+    "nameJa": "とくせんリンゴサラダ",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 8
+      }
+    ],
+    "total": 8,
+    "baseEnergy": 855
+  },
+  {
+    "key": "BEAN_HAM_SALAD",
+    "genre": "salad",
+    "nameEn": "Bean Ham Salad",
+    "nameJa": "マメハムサラダ",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "sausage",
+        "amount": 8
+      }
+    ],
+    "total": 8,
+    "baseEnergy": 978
+  },
+  {
+    "key": "SNOOZY_TOMATO_SALAD",
+    "genre": "salad",
+    "nameEn": "Snoozy Tomato Salad",
+    "nameJa": "あんみんトマトサラダ",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "tomato",
+        "amount": 8
+      }
+    ],
+    "total": 8,
+    "baseEnergy": 1045
+  },
+  {
+    "key": "SNOW_CLOAK_CAESAR_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Snow Cloak\" Caesar Salad",
+    "nameJa": "ゆきかきシーザーサラダ",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 10
+      },
+      {
+        "key": "sausage",
+        "amount": 6
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 1898
+  },
+  {
+    "key": "WATER_VEIL_TOFU_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Water Veil\" Tofu Salad",
+    "nameJa": "うるおいとうふサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 15
+      },
+      {
+        "key": "tomato",
+        "amount": 9
+      }
+    ],
+    "total": 24,
+    "baseEnergy": 3113
+  },
+  {
+    "key": "HEAT_WAVE_TOFU_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Heat Wave\" Tofu Salad",
+    "nameJa": "ねっぷうとうふサラダ",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 10
+      },
+      {
+        "key": "herb",
+        "amount": 6
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 2114
+  },
+  {
+    "key": "DAZZLING_APPLE_CHEESE_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Dazzling\" Apple Cheese Salad",
+    "nameJa": "メロメロりんごのチーズサラダ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 15
+      },
+      {
+        "key": "milk",
+        "amount": 5
+      },
+      {
+        "key": "oil",
+        "amount": 3
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 2655
+  },
+  {
+    "key": "FURY_ATTACK_CORN_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Fury Attack\" Corn Salad",
+    "nameJa": "みだれづきコーンサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "corn",
+        "amount": 9
+      },
+      {
+        "key": "oil",
+        "amount": 8
+      }
+    ],
+    "total": 17,
+    "baseEnergy": 2785
+  },
+  {
+    "key": "MOOMOO_CAPRESE_SALAD",
+    "genre": "salad",
+    "nameEn": "Moomoo Caprese Salad",
+    "nameJa": "モーモーカプレーゼ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 12
+      },
+      {
+        "key": "tomato",
+        "amount": 6
+      },
+      {
+        "key": "oil",
+        "amount": 5
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 2942
+  },
+  {
+    "key": "IMMUNITY_LEEK_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Immunity\" Leek Salad",
+    "nameJa": "めんえきねぎサラダ",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "leek",
+        "amount": 10
+      },
+      {
+        "key": "ginger",
+        "amount": 5
+      }
+    ],
+    "total": 15,
+    "baseEnergy": 2845
+  },
+  {
+    "key": "SUPERPOWER_EXTREME_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Superpower\" Extreme Salad",
+    "nameJa": "ばかぢからワイルドサラダ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "sausage",
+        "amount": 9
+      },
+      {
+        "key": "ginger",
+        "amount": 6
+      },
+      {
+        "key": "egg",
+        "amount": 5
+      },
+      {
+        "key": "potato",
+        "amount": 3
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 3046
+  },
+  {
+    "key": "CONTRARY_CHOCOLATE_MEAT_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Contrary\" Chocolate Meat Salad",
+    "nameJa": "ムラっけチョコミートサラダ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "cacao",
+        "amount": 14
+      },
+      {
+        "key": "sausage",
+        "amount": 9
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 3665
+  },
+  {
+    "key": "GLUTTONY_POTATO_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Gluttony\" Potato Salad",
+    "nameJa": "くいしんぼうポテトサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "potato",
+        "amount": 14
+      },
+      {
+        "key": "egg",
+        "amount": 9
+      },
+      {
+        "key": "sausage",
+        "amount": 7
+      },
+      {
+        "key": "apple",
+        "amount": 6
+      }
+    ],
+    "total": 36,
+    "baseEnergy": 5040
+  },
+  {
+    "key": "OVERHEAT_GINGER_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Overheat\" Ginger Salad",
+    "nameJa": "オーバーヒートサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "herb",
+        "amount": 17
+      },
+      {
+        "key": "ginger",
+        "amount": 10
+      },
+      {
+        "key": "tomato",
+        "amount": 8
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 5225
+  },
+  {
+    "key": "SPORE_MUSHROOM_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Spore\" Mushroom Salad",
+    "nameJa": "キノコのほうしサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "mushroom",
+        "amount": 17
+      },
+      {
+        "key": "tomato",
+        "amount": 8
+      },
+      {
+        "key": "oil",
+        "amount": 8
+      }
+    ],
+    "total": 33,
+    "baseEnergy": 5859
+  },
+  {
+    "key": "CALM_MIND_FRUIT_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Calm Mind\" Fruit Salad",
+    "nameJa": "めいそうスイートサラダ",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 21
+      },
+      {
+        "key": "honey",
+        "amount": 16
+      },
+      {
+        "key": "corn",
+        "amount": 12
+      }
+    ],
+    "total": 49,
+    "baseEnergy": 7675
+  },
+  {
+    "key": "SLOWPOKE_TAIL_PEPPER_SALAD",
+    "genre": "salad",
+    "nameEn": "Slowpoke Tail Pepper Salad",
+    "nameJa": "ヤドンテールのペッパーサラダ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "tail",
+        "amount": 10
+      },
+      {
+        "key": "herb",
+        "amount": 10
+      },
+      {
+        "key": "oil",
+        "amount": 15
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 8169
+  },
+  {
+    "key": "NINJA_SALAD",
+    "genre": "salad",
+    "nameEn": "Ninja Salad",
+    "nameJa": "ニンジャサラダ",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "leek",
+        "amount": 15
+      },
+      {
+        "key": "soy",
+        "amount": 19
+      },
+      {
+        "key": "mushroom",
+        "amount": 12
+      },
+      {
+        "key": "ginger",
+        "amount": 11
+      }
+    ],
+    "total": 57,
+    "baseEnergy": 11659
+  },
+  {
+    "key": "CROSS_CHOP_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Cross Chop\" Salad",
+    "nameJa": "クロスチョップドサラダ",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "egg",
+        "amount": 20
+      },
+      {
+        "key": "sausage",
+        "amount": 15
+      },
+      {
+        "key": "corn",
+        "amount": 11
+      },
+      {
+        "key": "tomato",
+        "amount": 10
+      }
+    ],
+    "total": 56,
+    "baseEnergy": 8755
+  },
+  {
+    "key": "GREENGRASS_SALAD",
+    "genre": "salad",
+    "nameEn": "Greengrass Salad",
+    "nameJa": "ワカクササラダ",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "oil",
+        "amount": 22
+      },
+      {
+        "key": "corn",
+        "amount": 17
+      },
+      {
+        "key": "tomato",
+        "amount": 14
+      },
+      {
+        "key": "potato",
+        "amount": 9
+      }
+    ],
+    "total": 62,
+    "baseEnergy": 11393
+  },
+  {
+    "key": "PETAL_BLIZZARD_LAYERED_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Petal Blizzard\" Layered Salad",
+    "nameJa": "はなふぶきミモザサラダ",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "egg",
+        "amount": 25
+      },
+      {
+        "key": "oil",
+        "amount": 17
+      },
+      {
+        "key": "potato",
+        "amount": 15
+      },
+      {
+        "key": "sausage",
+        "amount": 12
+      }
+    ],
+    "total": 69,
+    "baseEnergy": 11881
+  },
+  {
+    "key": "APPLE_ACID_YOGURT_DRESSED_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Apple Acid\" Yogurt-Dressed Salad",
+    "nameJa": "りんごさんヨーグルトサラダ",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "egg",
+        "amount": 35
+      },
+      {
+        "key": "apple",
+        "amount": 28
+      },
+      {
+        "key": "tomato",
+        "amount": 23
+      },
+      {
+        "key": "milk",
+        "amount": 18
+      }
+    ],
+    "total": 104,
+    "baseEnergy": 19293
+  },
+  {
+    "key": "DEFIANT_COFFEE_DRESSED_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Defiant\" Coffee-Dressed Salad",
+    "nameJa": "まけんきコーヒーサラダ",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "coffee",
+        "amount": 28
+      },
+      {
+        "key": "sausage",
+        "amount": 28
+      },
+      {
+        "key": "oil",
+        "amount": 22
+      },
+      {
+        "key": "potato",
+        "amount": 22
+      }
+    ],
+    "total": 100,
+    "baseEnergy": 20218
+  },
+  {
+    "key": "LUSCIOUS_AVOCADO_SALAD",
+    "genre": "salad",
+    "nameEn": "Luscious Avocado Salad",
+    "nameJa": "くだけるアボカドサラダ",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "avocado",
+        "amount": 14
+      },
+      {
+        "key": "soy",
+        "amount": 18
+      },
+      {
+        "key": "oil",
+        "amount": 10
+      }
+    ],
+    "total": 42,
+    "baseEnergy": 7125
+  },
+  {
+    "key": "BULLDOZE_GUACAMOLE_AND_CHIPS",
+    "genre": "salad",
+    "nameEn": "\"Bulldoze\" Guacamole and Chips",
+    "nameJa": "じならしワカモレチップス",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "avocado",
+        "amount": 28
+      },
+      {
+        "key": "corn",
+        "amount": 25
+      },
+      {
+        "key": "herb",
+        "amount": 30
+      },
+      {
+        "key": "soy",
+        "amount": 22
+      }
+    ],
+    "total": 105,
+    "baseEnergy": 25162
+  },
+  {
+    "key": "SCALD_CHUNKY_SALAD",
+    "genre": "salad",
+    "nameEn": "\"Scald\" Chunky Salad",
+    "nameJa": "ごろごろねっとうサラダ",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "pumpkin",
+        "amount": 20
+      },
+      {
+        "key": "potato",
+        "amount": 30
+      },
+      {
+        "key": "corn",
+        "amount": 18
+      },
+      {
+        "key": "mushroom",
+        "amount": 27
+      }
+    ],
+    "total": 95,
+    "baseEnergy": 25356
+  },
+  {
+    "key": "GRASS_KNOT_SALAD_WRAP",
+    "genre": "salad",
+    "nameEn": "\"Grass Knot\" Salad Wrap",
+    "nameJa": "くさむすびサラダラップ",
+    "bonusPct": 82.0,
+    "ingredients": [
+      {
+        "key": "nuts",
+        "amount": 30
+      },
+      {
+        "key": "avocado",
+        "amount": 22
+      },
+      {
+        "key": "ginger",
+        "amount": 36
+      },
+      {
+        "key": "tomato",
+        "amount": 33
+      }
+    ],
+    "total": 121,
+    "baseEnergy": 26350
+  },
+  {
+    "key": "MIXED_JUICE",
+    "genre": "dessert",
+    "nameEn": "Mixed Juice",
+    "nameJa": "ごちゃまぜジュース",
+    "bonusPct": 0.0,
+    "ingredients": [],
+    "total": 0,
+    "baseEnergy": 0
+  },
+  {
+    "key": "WARM_MOOMOO_MILK",
+    "genre": "dessert",
+    "nameEn": "Warm Moomoo Milk",
+    "nameJa": "モーモーホットミルク",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "milk",
+        "amount": 7
+      }
+    ],
+    "total": 7,
+    "baseEnergy": 814
+  },
+  {
+    "key": "FANCY_APPLE_JUICE",
+    "genre": "dessert",
+    "nameEn": "Fancy Apple Juice",
+    "nameJa": "とくせんリンゴジュース",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 8
+      }
+    ],
+    "total": 8,
+    "baseEnergy": 855
+  },
+  {
+    "key": "CRAFT_SODA_POP",
+    "genre": "dessert",
+    "nameEn": "Craft Soda Pop",
+    "nameJa": "クラフトサイコソーダ",
+    "bonusPct": 18.7,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 9
+      }
+    ],
+    "total": 9,
+    "baseEnergy": 1079
+  },
+  {
+    "key": "LUCKY_CHANT_APPLE_PIE",
+    "genre": "dessert",
+    "nameEn": "\"Lucky Chant\" Apple Pie",
+    "nameJa": "ねがいごとアップルパイ",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 12
+      },
+      {
+        "key": "milk",
+        "amount": 4
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 1748
+  },
+  {
+    "key": "FLUFFY_SWEET_POTATOES",
+    "genre": "dessert",
+    "nameEn": "\"Fluffy\" Sweet Potatoes",
+    "nameJa": "じゅくせいスイートポテト",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "potato",
+        "amount": 9
+      },
+      {
+        "key": "milk",
+        "amount": 5
+      }
+    ],
+    "total": 14,
+    "baseEnergy": 1907
+  },
+  {
+    "key": "EMBER_GINGER_TEA",
+    "genre": "dessert",
+    "nameEn": "\"Ember\" Ginger Tea",
+    "nameJa": "ひのこのジンジャーティー",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "ginger",
+        "amount": 9
+      },
+      {
+        "key": "apple",
+        "amount": 7
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 1913
+  },
+  {
+    "key": "CLOUD_NINE_SOY_CAKE",
+    "genre": "dessert",
+    "nameEn": "\"Cloud Nine\" Soy Cake",
+    "nameJa": "かるわざソイケーキ",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "egg",
+        "amount": 8
+      },
+      {
+        "key": "soy",
+        "amount": 7
+      }
+    ],
+    "total": 15,
+    "baseEnergy": 1924
+  },
+  {
+    "key": "STALWART_VEGETABLE_JUICE",
+    "genre": "dessert",
+    "nameEn": "\"Stalwart\" Vegetable Juice",
+    "nameJa": "マイペースやさいジュース",
+    "bonusPct": 18.77,
+    "ingredients": [
+      {
+        "key": "tomato",
+        "amount": 9
+      },
+      {
+        "key": "apple",
+        "amount": 7
+      }
+    ],
+    "total": 16,
+    "baseEnergy": 1924
+  },
+  {
+    "key": "BIG_MALASADA",
+    "genre": "dessert",
+    "nameEn": "Big Malasada",
+    "nameJa": "おおきいマラサダ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "oil",
+        "amount": 10
+      },
+      {
+        "key": "milk",
+        "amount": 7
+      },
+      {
+        "key": "honey",
+        "amount": 6
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 3015
+  },
+  {
+    "key": "HUSTLE_PROTEIN_SMOOTHIE",
+    "genre": "dessert",
+    "nameEn": "\"Hustle\" Protein Smoothie",
+    "nameJa": "はりきりプロテインスムージー",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "soy",
+        "amount": 15
+      },
+      {
+        "key": "cacao",
+        "amount": 8
+      }
+    ],
+    "total": 23,
+    "baseEnergy": 3263
+  },
+  {
+    "key": "HUGE_POWER_SOY_DONUTS",
+    "genre": "dessert",
+    "nameEn": "\"Huge Power\" Soy Donuts",
+    "nameJa": "ちからもちソイドーナッツ",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "oil",
+        "amount": 12
+      },
+      {
+        "key": "soy",
+        "amount": 16
+      },
+      {
+        "key": "cacao",
+        "amount": 7
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 5547
+  },
+  {
+    "key": "SWEET_SCENT_CHOCOLATE_CAKE",
+    "genre": "dessert",
+    "nameEn": "\"Sweet Scent\" Chocolate Cake",
+    "nameJa": "あまいかおりチョコケーキ",
+    "bonusPct": 20.51,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 9
+      },
+      {
+        "key": "cacao",
+        "amount": 8
+      },
+      {
+        "key": "milk",
+        "amount": 7
+      }
+    ],
+    "total": 24,
+    "baseEnergy": 3378
+  },
+  {
+    "key": "PETAL_DANCE_CHOCOLATE_TART",
+    "genre": "dessert",
+    "nameEn": "\"Petal Dance\" Chocolate Tart",
+    "nameJa": "はなびらのまいチョコタルト",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 11
+      },
+      {
+        "key": "cacao",
+        "amount": 11
+      }
+    ],
+    "total": 22,
+    "baseEnergy": 3314
+  },
+  {
+    "key": "LOVELY_KISS_SMOOTHIE",
+    "genre": "dessert",
+    "nameEn": "\"Lovely Kiss\" Smoothie",
+    "nameJa": "あくまのキッスフルーツオレ",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 11
+      },
+      {
+        "key": "milk",
+        "amount": 9
+      },
+      {
+        "key": "honey",
+        "amount": 7
+      },
+      {
+        "key": "cacao",
+        "amount": 8
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 4734
+  },
+  {
+    "key": "STEADFAST_GINGER_COOKIES",
+    "genre": "dessert",
+    "nameEn": "\"Steadfast\" Ginger Cookies",
+    "nameJa": "ふくつのジンジャークッキー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 14
+      },
+      {
+        "key": "ginger",
+        "amount": 12
+      },
+      {
+        "key": "cacao",
+        "amount": 5
+      },
+      {
+        "key": "egg",
+        "amount": 4
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 4921
+  },
+  {
+    "key": "NEROLIS_RESTORATIVE_TEA",
+    "genre": "dessert",
+    "nameEn": "Neroli's Restorative Tea",
+    "nameJa": "ネロリのデトックスティー",
+    "bonusPct": 25.0,
+    "ingredients": [
+      {
+        "key": "ginger",
+        "amount": 11
+      },
+      {
+        "key": "apple",
+        "amount": 15
+      },
+      {
+        "key": "mushroom",
+        "amount": 9
+      }
+    ],
+    "total": 35,
+    "baseEnergy": 5065
+  },
+  {
+    "key": "EXPLOSION_POPCORN",
+    "genre": "dessert",
+    "nameEn": "\"Explosion\" Popcorn",
+    "nameJa": "だいばくはつポップコーン",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "corn",
+        "amount": 15
+      },
+      {
+        "key": "oil",
+        "amount": 14
+      },
+      {
+        "key": "milk",
+        "amount": 7
+      }
+    ],
+    "total": 36,
+    "baseEnergy": 6048
+  },
+  {
+    "key": "EARLY_BIRD_COFFEE_JELLY",
+    "genre": "dessert",
+    "nameEn": "\"Early Bird\" Coffee Jelly",
+    "nameJa": "はやおきコーヒーゼリー",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "coffee",
+        "amount": 16
+      },
+      {
+        "key": "milk",
+        "amount": 14
+      },
+      {
+        "key": "honey",
+        "amount": 12
+      }
+    ],
+    "total": 42,
+    "baseEnergy": 6793
+  },
+  {
+    "key": "MOLD_BREAKER_CORN_TIRAMISU",
+    "genre": "dessert",
+    "nameEn": "\"Mold Breaker\" Corn Tiramisu",
+    "nameJa": "かたやぶりコーンティラミス",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "coffee",
+        "amount": 14
+      },
+      {
+        "key": "corn",
+        "amount": 14
+      },
+      {
+        "key": "milk",
+        "amount": 12
+      }
+    ],
+    "total": 40,
+    "baseEnergy": 7125
+  },
+  {
+    "key": "JIGGLYPUFFS_FRUITY_FLAN",
+    "genre": "dessert",
+    "nameEn": "Jigglypuff's Fruity Flan",
+    "nameJa": "プリンのプリンアラモード",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 20
+      },
+      {
+        "key": "egg",
+        "amount": 15
+      },
+      {
+        "key": "milk",
+        "amount": 10
+      },
+      {
+        "key": "apple",
+        "amount": 10
+      }
+    ],
+    "total": 55,
+    "baseEnergy": 7594
+  },
+  {
+    "key": "TEATIME_CORN_SCONES",
+    "genre": "dessert",
+    "nameEn": "\"Teatime\" Corn Scones",
+    "nameJa": "おちゃかいコーンスコーン",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 20
+      },
+      {
+        "key": "ginger",
+        "amount": 20
+      },
+      {
+        "key": "corn",
+        "amount": 18
+      },
+      {
+        "key": "milk",
+        "amount": 9
+      }
+    ],
+    "total": 67,
+    "baseEnergy": 10925
+  },
+  {
+    "key": "FLOWER_GIFT_MACARONS",
+    "genre": "dessert",
+    "nameEn": "\"Flower Gift\" Macarons",
+    "nameJa": "フラワーギフトマカロン",
+    "bonusPct": 48.0,
+    "ingredients": [
+      {
+        "key": "cacao",
+        "amount": 25
+      },
+      {
+        "key": "egg",
+        "amount": 25
+      },
+      {
+        "key": "honey",
+        "amount": 17
+      },
+      {
+        "key": "milk",
+        "amount": 10
+      }
+    ],
+    "total": 77,
+    "baseEnergy": 13834
+  },
+  {
+    "key": "ZING_ZAP_SPICED_COLA",
+    "genre": "dessert",
+    "nameEn": "\"Zing Zap\" Spiced Cola",
+    "nameJa": "スパークスパイスコーラ",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "apple",
+        "amount": 35
+      },
+      {
+        "key": "ginger",
+        "amount": 20
+      },
+      {
+        "key": "leek",
+        "amount": 20
+      },
+      {
+        "key": "coffee",
+        "amount": 12
+      }
+    ],
+    "total": 87,
+    "baseEnergy": 17494
+  },
+  {
+    "key": "CLODSIRE_ECLAIR",
+    "genre": "dessert",
+    "nameEn": "Clodsire Éclair",
+    "nameJa": "ドオーのエクレア",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "cacao",
+        "amount": 30
+      },
+      {
+        "key": "milk",
+        "amount": 26
+      },
+      {
+        "key": "coffee",
+        "amount": 24
+      },
+      {
+        "key": "honey",
+        "amount": 22
+      }
+    ],
+    "total": 102,
+    "baseEnergy": 20885
+  },
+  {
+    "key": "HONEY_GATHER_CHOCOLATE_WAFFLES",
+    "genre": "dessert",
+    "nameEn": "\"Honey Gather\" Chocolate Waffles",
+    "nameJa": "みつあつめチョコワッフル",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "honey",
+        "amount": 38
+      },
+      {
+        "key": "corn",
+        "amount": 28
+      },
+      {
+        "key": "oil",
+        "amount": 28
+      },
+      {
+        "key": "cacao",
+        "amount": 21
+      }
+    ],
+    "total": 115,
+    "baseEnergy": 25484
+  },
+  {
+    "key": "SCARY_FACE_PANCAKES",
+    "genre": "dessert",
+    "nameEn": "\"Scary Face\" Pancakes",
+    "nameJa": "ドキドキこわいかおパンケーキ",
+    "bonusPct": 78.0,
+    "ingredients": [
+      {
+        "key": "pumpkin",
+        "amount": 18
+      },
+      {
+        "key": "egg",
+        "amount": 24
+      },
+      {
+        "key": "honey",
+        "amount": 32
+      },
+      {
+        "key": "tomato",
+        "amount": 29
+      }
+    ],
+    "total": 103,
+    "baseEnergy": 24354
+  },
+  {
+    "key": "LEAF_TORNADO_SMOOTHIE",
+    "genre": "dessert",
+    "nameEn": "\"Leaf Tornado\" Smoothie",
+    "nameJa": "グラスミキサースムージー",
+    "bonusPct": 35.0,
+    "ingredients": [
+      {
+        "key": "avocado",
+        "amount": 18
+      },
+      {
+        "key": "tomato",
+        "amount": 16
+      },
+      {
+        "key": "milk",
+        "amount": 14
+      }
+    ],
+    "total": 48,
+    "baseEnergy": 8165
+  },
+  {
+    "key": "SLOWPOKE_TAIL_ROLL_CAKE",
+    "genre": "dessert",
+    "nameEn": "Slowpoke Tail Roll Cake",
+    "nameJa": "おいしいシッポロールケーキ",
+    "bonusPct": 61.0,
+    "ingredients": [
+      {
+        "key": "nuts",
+        "amount": 26
+      },
+      {
+        "key": "tail",
+        "amount": 10
+      },
+      {
+        "key": "soy",
+        "amount": 22
+      },
+      {
+        "key": "egg",
+        "amount": 33
+      }
+    ],
+    "total": 91,
+    "baseEnergy": 19846
+  }
+]

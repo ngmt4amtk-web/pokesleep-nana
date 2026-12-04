@@ -1,0 +1,289 @@
+{
+  "builtAt": "2026-12-04T22:59:51.969366+09:00",
+  "sources": [
+    {
+      "name": "nitoyon/pokesleep-tool",
+      "url": "https://github.com/nitoyon/pokesleep-tool",
+      "license": "MIT",
+      "fetchedAt": "2026-12-04"
+    },
+    {
+      "name": "nerolis-lab/nerolis-lab",
+      "url": "https://github.com/nerolis-lab/nerolis-lab",
+      "license": "Apache-2.0",
+      "fetchedAt": "2026-12-04"
+    },
+    {
+      "name": "ポケモンスリープ攻略・検証 Wiki レシピ一覧",
+      "url": "https://wikiwiki.jp/poke_sleep/料理/レシピの一覧",
+      "license": "未確認",
+      "fetchedAt": "2026-12-04"
+    }
+  ],
+  "subskillUnlockLevels": [
+    10,
+    25,
+    50,
+    70,
+    80
+  ],
+  "natures": [
+    {
+      "key": "Bashful",
+      "nameJa": "てれや",
+      "up": null,
+      "down": null
+    },
+    {
+      "key": "Hardy",
+      "nameJa": "がんばりや",
+      "up": null,
+      "down": null
+    },
+    {
+      "key": "Docile",
+      "nameJa": "すなお",
+      "up": null,
+      "down": null
+    },
+    {
+      "key": "Quirky",
+      "nameJa": "きまぐれ",
+      "up": null,
+      "down": null
+    },
+    {
+      "key": "Serious",
+      "nameJa": "まじめ",
+      "up": null,
+      "down": null
+    },
+    {
+      "key": "Bold",
+      "nameJa": "ずぶとい",
+      "up": "energy",
+      "down": "speed"
+    },
+    {
+      "key": "Impish",
+      "nameJa": "わんぱく",
+      "up": "energy",
+      "down": "ingredient"
+    },
+    {
+      "key": "Lax",
+      "nameJa": "のうてんき",
+      "up": "energy",
+      "down": "skill"
+    },
+    {
+      "key": "Relaxed",
+      "nameJa": "のんき",
+      "up": "energy",
+      "down": "exp"
+    },
+    {
+      "key": "Timid",
+      "nameJa": "おくびょう",
+      "up": "exp",
+      "down": "speed"
+    },
+    {
+      "key": "Hasty",
+      "nameJa": "せっかち",
+      "up": "exp",
+      "down": "energy"
+    },
+    {
+      "key": "Jolly",
+      "nameJa": "ようき",
+      "up": "exp",
+      "down": "ingredient"
+    },
+    {
+      "key": "Naive",
+      "nameJa": "むじゃき",
+      "up": "exp",
+      "down": "skill"
+    },
+    {
+      "key": "Lonely",
+      "nameJa": "さみしがり",
+      "up": "speed",
+      "down": "energy"
+    },
+    {
+      "key": "Adamant",
+      "nameJa": "いじっぱり",
+      "up": "speed",
+      "down": "ingredient"
+    },
+    {
+      "key": "Naughty",
+      "nameJa": "やんちゃ",
+      "up": "speed",
+      "down": "skill"
+    },
+    {
+      "key": "Brave",
+      "nameJa": "ゆうかん",
+      "up": "speed",
+      "down": "exp"
+    },
+    {
+      "key": "Calm",
+      "nameJa": "おだやか",
+      "up": "skill",
+      "down": "speed"
+    },
+    {
+      "key": "Gentle",
+      "nameJa": "おとなしい",
+      "up": "skill",
+      "down": "energy"
+    },
+    {
+      "key": "Careful",
+      "nameJa": "しんちょう",
+      "up": "skill",
+      "down": "ingredient"
+    },
+    {
+      "key": "Sassy",
+      "nameJa": "なまいき",
+      "up": "skill",
+      "down": "exp"
+    },
+    {
+      "key": "Modest",
+      "nameJa": "ひかえめ",
+      "up": "ingredient",
+      "down": "speed"
+    },
+    {
+      "key": "Mild",
+      "nameJa": "おっとり",
+      "up": "ingredient",
+      "down": "energy"
+    },
+    {
+      "key": "Rash",
+      "nameJa": "うっかりや",
+      "up": "ingredient",
+      "down": "skill"
+    },
+    {
+      "key": "Quiet",
+      "nameJa": "れいせい",
+      "up": "ingredient",
+      "down": "exp"
+    }
+  ],
+  "subskills": [
+    {
+      "key": "Sleep EXP Bonus",
+      "nameJa": "睡眠EXPボーナス",
+      "color": "gold"
+    },
+    {
+      "key": "Helping Bonus",
+      "nameJa": "おてつだいボーナス",
+      "color": "gold"
+    },
+    {
+      "key": "Energy Recovery Bonus",
+      "nameJa": "げんき回復ボーナス",
+      "color": "gold"
+    },
+    {
+      "key": "Dream Shard Bonus",
+      "nameJa": "ゆめのかけらボーナス",
+      "color": "gold"
+    },
+    {
+      "key": "Research EXP Bonus",
+      "nameJa": "リサーチEXPボーナス",
+      "color": "gold"
+    },
+    {
+      "key": "Berry Finding S",
+      "nameJa": "きのみの数S",
+      "color": "gold"
+    },
+    {
+      "key": "Skill Level Up M",
+      "nameJa": "スキルレベルアップM",
+      "color": "gold"
+    },
+    {
+      "key": "Skill Level Up S",
+      "nameJa": "スキルレベルアップS",
+      "color": "blue"
+    },
+    {
+      "key": "Inventory Up L",
+      "nameJa": "最大所持数アップL",
+      "color": "blue"
+    },
+    {
+      "key": "Inventory Up M",
+      "nameJa": "最大所持数アップM",
+      "color": "blue"
+    },
+    {
+      "key": "Helping Speed M",
+      "nameJa": "おてつだいスピードM",
+      "color": "blue"
+    },
+    {
+      "key": "Ingredient Finder M",
+      "nameJa": "食材確率アップM",
+      "color": "blue"
+    },
+    {
+      "key": "Skill Trigger M",
+      "nameJa": "スキル確率アップM",
+      "color": "blue"
+    },
+    {
+      "key": "Inventory Up S",
+      "nameJa": "最大所持数アップS",
+      "color": "white"
+    },
+    {
+      "key": "Helping Speed S",
+      "nameJa": "おてつだいスピードS",
+      "color": "white"
+    },
+    {
+      "key": "Ingredient Finder S",
+      "nameJa": "食材確率アップS",
+      "color": "white"
+    },
+    {
+      "key": "Skill Trigger S",
+      "nameJa": "スキル確率アップS",
+      "color": "white"
+    }
+  ],
+  "berryBaseStrength": {
+    "normal": 28,
+    "fire": 27,
+    "water": 31,
+    "electric": 25,
+    "grass": 30,
+    "ice": 32,
+    "fighting": 27,
+    "poison": 32,
+    "ground": 29,
+    "flying": 24,
+    "psychic": 26,
+    "bug": 24,
+    "rock": 30,
+    "ghost": 26,
+    "dragon": 35,
+    "dark": 31,
+    "steel": 33,
+    "fairy": 26
+  }
+}

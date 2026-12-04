@@ -1,0 +1,170 @@
+{
+  "app": "pokesleep-nana",
+  "version": 1,
+  "exportedAt": "2026-12-01T00:00:00.000Z",
+  "settings": {
+    "island": "ワカクサ本島",
+    "potSize": 57,
+    "genre": "カレー",
+    "lastBackupAt": null
+  },
+  "pokemon": [
+    {
+      "uid": "sample-json-0",
+      "species": "ピカチュウ",
+      "nickname": "",
+      "level": 10,
+      "nature": "まじめ",
+      "subskills": [
+        "おてつだいボーナス",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "とくせんリンゴ",
+        "",
+        ""
+      ],
+      "skillLevel": 1,
+      "shiny": false,
+      "caughtAt": "2026-11-01",
+      "island": "シアンの砂浜",
+      "memo": "見本",
+      "decision": "auto",
+      "status": "手持ち"
+    },
+    {
+      "uid": "sample-json-1",
+      "species": "ゼニガメ",
+      "nickname": "",
+      "level": 11,
+      "nature": "まじめ",
+      "subskills": [
+        "おてつだいボーナス",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "モーモーミルク",
+        "",
+        ""
+      ],
+      "skillLevel": 1,
+      "shiny": false,
+      "caughtAt": "2026-11-01",
+      "island": "シアンの砂浜",
+      "memo": "見本",
+      "decision": "auto",
+      "status": "手持ち"
+    },
+    {
+      "uid": "sample-json-2",
+      "species": "イーブイ",
+      "nickname": "",
+      "level": 12,
+      "nature": "まじめ",
+      "subskills": [
+        "おてつだいボーナス",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "モーモーミルク",
+        "",
+        ""
+      ],
+      "skillLevel": 1,
+      "shiny": false,
+      "caughtAt": "2026-11-01",
+      "island": "シアンの砂浜",
+      "memo": "見本",
+      "decision": "auto",
+      "status": "手持ち"
+    },
+    {
+      "uid": "sample-json-3",
+      "species": "チコリータ",
+      "nickname": "",
+      "level": 13,
+      "nature": "まじめ",
+      "subskills": [
+        "おてつだいボーナス",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "リラックスカカオ",
+        "",
+        ""
+      ],
+      "skillLevel": 1,
+      "shiny": false,
+      "caughtAt": "2026-11-02",
+      "island": "シアンの砂浜",
+      "memo": "見本",
+      "decision": "auto",
+      "status": "手持ち"
+    },
+    {
+      "uid": "sample-json-4",
+      "species": "ミュウ",
+      "nickname": "",
+      "level": 14,
+      "nature": "まじめ",
+      "subskills": [
+        "おてつだいボーナス",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        "とくせんエッグ",
+        "",
+        ""
+      ],
+      "skillLevel": 1,
+      "shiny": false,
+      "caughtAt": "2026-11-02",
+      "island": "シアンの砂浜",
+      "memo": "見本",
+      "decision": "auto",
+      "status": "手持ち"
+    }
+  ],
+  "logs": [
+    {
+      "uid": "sample-log-0",
+      "date": "2026-11-01",
+      "island": "シアンの砂浜",
+      "sleepType": "",
+      "score": null,
+      "memo": "",
+      "caught": [
+        "sample-json-0",
+        "sample-json-1",
+        "sample-json-2"
+      ]
+    },
+    {
+      "uid": "sample-log-1",
+      "date": "2026-11-02",
+      "island": "シアンの砂浜",
+      "sleepType": "",
+      "score": null,
+      "memo": "",
+      "caught": [
+        "sample-json-3",
+        "sample-json-4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "key": "leek",
+    "nameJa": "ふといながねぎ",
+    "value": 185
+  },
+  {
+    "key": "mushroom",
+    "nameJa": "あじわいキノコ",
+    "value": 167
+  },
+  {
+    "key": "egg",
+    "nameJa": "とくせんエッグ",
+    "value": 115
+  },
+  {
+    "key": "potato",
+    "nameJa": "ほっこりポテト",
+    "value": 124
+  },
+  {
+    "key": "apple",
+    "nameJa": "とくせんリンゴ",
+    "value": 90
+  },
+  {
+    "key": "herb",
+    "nameJa": "げきからハーブ",
+    "value": 130
+  },
+  {
+    "key": "sausage",
+    "nameJa": "マメミート",
+    "value": 103
+  },
+  {
+    "key": "milk",
+    "nameJa": "モーモーミルク",
+    "value": 98
+  },
+  {
+    "key": "honey",
+    "nameJa": "あまいミツ",
+    "value": 101
+  },
+  {
+    "key": "oil",
+    "nameJa": "ピュアなオイル",
+    "value": 121
+  },
+  {
+    "key": "ginger",
+    "nameJa": "あったかジンジャー",
+    "value": 109
+  },
+  {
+    "key": "tomato",
+    "nameJa": "あんみんトマト",
+    "value": 110
+  },
+  {
+    "key": "cacao",
+    "nameJa": "リラックスカカオ",
+    "value": 151
+  },
+  {
+    "key": "tail",
+    "nameJa": "おいしいシッポ",
+    "value": 342
+  },
+  {
+    "key": "soy",
+    "nameJa": "ワカクサ大豆",
+    "value": 100
+  },
+  {
+    "key": "corn",
+    "nameJa": "ワカクサコーン",
+    "value": 140
+  },
+  {
+    "key": "coffee",
+    "nameJa": "めざましコーヒー",
+    "value": 153
+  },
+  {
+    "key": "pumpkin",
+    "nameJa": "ずっしりカボチャ",
+    "value": 250
+  },
+  {
+    "key": "avocado",
+    "nameJa": "つやつやアボカド",
+    "value": 162
+  },
+  {
+    "key": "nuts",
+    "nameJa": "ひとくちナッツ",
+    "value": 112
+  }
+]
