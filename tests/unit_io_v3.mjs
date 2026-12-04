@@ -35,6 +35,26 @@ assert.equal(reimport.added,0);assert.equal(reimport.logsAdded,0);assert.deepEqu
 // Different UID + identity fields equal skips, even if bookkeeping differs.
 assert.equal(importJSON(incoming([{...mon(),uid:'different',nickname:'別名',memo:'メモ',status:'送った',decision:'育成',island:'ワカクサ本島'}]),data,base).added,0);
 for(const patch of [{shiny:true},{skillLevel:2},{level:11},{caughtAt:'2026-11-02'},{nature:'がんばりや'},{subskills:['','','','','']},{ingredients:['','','']}])assert.equal(importJSON(incoming([{...mon(),uid:'different',...patch}]),data,base).added,1,JSON.stringify(patch));
+// Preserve individual identities and caught references when fingerprints are shared.
+const twinA={...mon(),uid:'twin-a'};
+const twinB={...mon(),uid:'twin-b'};
+const twinC={...mon(),uid:'twin-c'};
+const twinLog={...sample.logs[0],caught:[twinB.uid]};
+const twins=incoming([twinA,twinB],[twinLog]);
+for(const pokemon of [[twinA,twinB],[twinB,twinA],[twinC,twinB],[twinB,twinC]]){
+ const reimport=importJSON(JSON.stringify(incoming(pokemon,[twinLog])),data,twins);
+ assert.equal(reimport.added,0);
+ assert.equal(reimport.logsAdded,0);
+ assert.deepEqual(reimport.state,twins);
+}
+const surplus=importJSON(incoming([twinC,twinB,twinA],[{...twinLog,caught:[twinC.uid,twinB.uid,twinA.uid]}]),data,twins);
+assert.equal(surplus.added,1);
+assert.deepEqual(surplus.state.pokemon,[twinA,twinB,twinC]);
+assert.deepEqual(surplus.state.logs.at(-1).caught,[twinC.uid,twinB.uid,twinA.uid]);
+const reassigned=importJSON(incoming([twinC,twinA],[{...twinLog,caught:[twinC.uid]}]),data,twins);
+assert.equal(reassigned.added,0);
+assert.equal(reassigned.logsAdded,0);
+assert.deepEqual(reassigned.state,twins);
 // Log identity includes its caught children; UID collisions do not overwrite existing logs.
 const withLog=incoming([mon()],[{...sample.logs[0],caught:[mon().uid]}]);
 assert.equal(importJSON({...withLog,logs:withLog.logs.map(l=>({...l,uid:'another'}))},data,withLog).logsAdded,0);
@@ -57,6 +77,14 @@ assert.equal(sanitizeJSON({...stored,rev:'2'},data).state.rev,undefined);
 const csv='\uFEFFポケモン,メモ,捕まえた日,評価,スキルレベル\r\n\r\nピカチュウ,"一行目\r\n二行目",2026-02-30,ｷｰﾌﾟ,8\r\n\r\n不明,,,,';
 const rows=parseCSV(csv);assert.deepEqual(rows.map(r=>r.line),[1,3,6]);
 const csvResult=importCSV(csv,data,empty());assert.equal(csvResult.state.pokemon[0].caughtAt,'');assert.equal(csvResult.state.pokemon[0].decision,'キープ');assert.equal(csvResult.state.pokemon[0].skillLevel,'');assert.ok(csvResult.warnings.some(w=>w.startsWith('3行目 捕まえた日')));assert.ok(csvResult.warnings.some(w=>w.startsWith('6行目 ポケモン')));
+const duplicateCSV='ポケモン,レベル\nピカチュウ,10\nピカチュウ,10\nピカチュウ,10';
+const firstCSV=importCSV(duplicateCSV,data,empty());
+assert.equal(firstCSV.added,3);
+assert.equal(new Set(firstCSV.state.pokemon.map(p=>p.uid)).size,3);
+const secondCSV=importCSV(duplicateCSV,data,firstCSV.state);
+assert.equal(secondCSV.added,0);
+assert.deepEqual(secondCSV.state,firstCSV.state);
+assert.equal(importCSV(duplicateCSV+'\nピカチュウ,10',data,secondCSV.state).added,1);
 const egg='とくせんエッグ';
 const mythCSV=`ポケモン,レベル,食材1,食材2,食材3,捕まえた日,島,評価,uid\nミュウ,60,${egg},${egg},${egg},２０２６／１２／４,ワカクサ本島,不明,`;
 const mythResult=importCSV(mythCSV,data,empty());

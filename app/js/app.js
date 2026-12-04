@@ -7,24 +7,38 @@ const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOS
 const blank=()=>({app:'pokesleep-nana',version:1,rev:0,exportedAt:new Date().toISOString(),settings:{island:'ワカクサ本島',potSize:57,genre:'カレー',lastBackupAt:null,randomFavorites:[],selectedMembers:[]},pokemon:[],logs:[]});
 const revision = value => Number.isSafeInteger(value?.rev)&&value.rev>=0?value.rev:0;
 const stable = value => JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
-let startupNotice='',repairBlocked=false;
+let startupNotice='',repairBlocked=false,archivedBrokenRaw=null;
+const repairFailure='古い記録の控えを残せなかったため保存を止めています。空き容量を確かめてから読み直してください';
+function archiveStored(raw,kind){
+ const stamp=new Date();const part=n=>String(n).padStart(2,'0');
+ const base=`${key}:${kind}-${stamp.getFullYear()}${part(stamp.getMonth()+1)}${part(stamp.getDate())}${part(stamp.getHours())}${part(stamp.getMinutes())}`;
+ let archive=base,index=2;while(localStorage.getItem(archive)!==null)archive=`${base}-${index++}`;
+ localStorage.setItem(archive,raw);
+}
+function blockRepair(){repairBlocked=true;$('#save-error').textContent=repairFailure;$('#save-error').hidden=false;}
 function loadStored(){
- repairBlocked=false;
+ repairBlocked=false;archivedBrokenRaw=null;
  let raw,original,clean;
+ try{raw=localStorage.getItem(key);}catch{blockRepair();return blank();}
+ if(raw===null)return blank();
  try{
-  raw=localStorage.getItem(key);if(!raw)return blank();
   original=JSON.parse(raw);clean=sanitizeJSON(original,data).state;clean.rev=revision(original);clean.settings.selectedMembers??=[];
- }catch{ repairBlocked=true;$('#save-error').hidden=false;return blank(); }
+ }catch{
+  const fresh=blank();
+  try{archiveStored(raw,'broken');}catch{blockRepair();return fresh;}
+  archivedBrokenRaw=raw;
+  startupNotice='保存が壊れていたので、元の中身を別に残して空の手帳で始めました。控えの JSON を『全部入れ替える』で読むと戻せます';
+  try{localStorage.setItem(key,JSON.stringify(fresh));archivedBrokenRaw=null;$('#save-error').hidden=true;}
+  catch{$('#save-error').textContent='空の手帳を保存できませんでした。空き容量を確かめてから、もう一度保存してください';$('#save-error').hidden=false;}
+  return fresh;
+ }
  if(stable(original)!==stable(clean)){
   try{
-   const stamp=new Date();const part=n=>String(n).padStart(2,'0');
-   const base=`${key}:before-fix-${stamp.getFullYear()}${part(stamp.getMonth()+1)}${part(stamp.getDate())}${part(stamp.getHours())}${part(stamp.getMinutes())}`;
-   let archive=base,index=2;while(localStorage.getItem(archive)!==null)archive=`${base}-${index++}`;
    // Keep the original before changing the active record; failed writes leave it intact.
-   localStorage.setItem(archive,raw);
+   archiveStored(raw,'before-fix');
    const fixed={...clean,rev:clean.rev+1};localStorage.setItem(key,JSON.stringify(fixed));clean=fixed;
    startupNotice='古い記録の一部を直しました';
-  }catch{ repairBlocked=true;$('#save-error').hidden=false; }
+  }catch{ blockRepair(); }
  }
  return clean;
 }
@@ -59,11 +73,12 @@ const miniPokemon=p=>`<span class="mini-pokemon">${pic(p)}<span>${esc(p.nickname
 function dateInput(name,value,required=false){return `<div class="date-field"><input aria-label="${name==='date'?'日付':'捕まえた日'}を選ぶ" name="${name}" type="date" value="${esc(value)}" ${required?'required':''}><span class="date-display">${dateText(value)}</span></div>`}
 const saveFailure='保存できませんでした。今の中身は再読み込みで消えます。書き出しで控えを';
 function save(){try{
- if(repairBlocked){lastSaveMessage='古い記録の控えを残せなかったため保存を止めています。空き容量を確かめてから読み直してください';$('#save-error').textContent=lastSaveMessage;$('#save-error').hidden=false;return false}
- const stored=JSON.parse(localStorage.getItem(key));
- if(revision(stored)!==readRev){reloadStored();lastSaveMessage=conflictMessage;notice(lastSaveMessage);render();return false}
+ if(repairBlocked){lastSaveMessage=repairFailure;$('#save-error').textContent=lastSaveMessage;$('#save-error').hidden=false;return false}
+ const storedRaw=localStorage.getItem(key);
+ const stored=archivedBrokenRaw!==null&&storedRaw===archivedBrokenRaw?null:JSON.parse(storedRaw);
+ if((archivedBrokenRaw!==null&&storedRaw!==archivedBrokenRaw)||revision(stored)!==readRev){reloadStored();lastSaveMessage=conflictMessage;notice(lastSaveMessage);render();return false}
  state.settings.selectedMembers=(state.settings.selectedMembers||[]).filter(id=>state.pokemon.some(p=>p.uid===id&&p.status!=='送った'));
- const next={...state,rev:readRev+1};localStorage.setItem(key,JSON.stringify(next));state=next;readRev=next.rev;inputDirty=false;pendingStorage=false;lastSaveMessage='';$('#save-error').hidden=true;updateBackup();return true;
+ const next={...state,rev:readRev+1};localStorage.setItem(key,JSON.stringify(next));archivedBrokenRaw=null;state=next;readRev=next.rev;inputDirty=false;pendingStorage=false;lastSaveMessage='';$('#save-error').hidden=true;updateBackup();return true;
  }catch(e){lastSaveMessage=saveFailure;$('#save-error').textContent=saveFailure;$('#save-error').hidden=false;ioStatus=saveFailure;updateBackup();return false}}
 
 function updateBackup(){let d=state.settings.lastBackupAt;$('#backup-alert').hidden=!((state.pokemon.length||state.logs.length)&&(!d||Date.now()-new Date(d).getTime()>=7*86400000))}
@@ -102,7 +117,7 @@ function aiText(){return `ポケモンスリープの手持ちと朝の記録で
 function renderIO(){root.innerHTML=heading('出し入れ','手帳の控えや、別の場所からの読み込み')+`<div class="card"><h3>読み込み</h3><p>ファイルを選ぶと、すぐ読み込みます</p><label>読み込み方${sel('mode',[{value:'add',label:'足す（同じ子は飛ばす）'},{value:'replace',label:'全部入れ替える（確認つき）'}],'add')}</label><input id="csv-file" type="file" hidden><button class="file-button" data-action="choose-csv">CSV ファイルを選ぶ</button><p class="file-name">${esc(fileNames.csv||'まだ選んでいません')}</p><input id="json-file" type="file" hidden><button class="file-button" data-action="choose-json">JSON ファイルを選ぶ</button><p class="file-name">${esc(fileNames.json||'まだ選んでいません')}</p><label>貼り付けて読む<textarea id="paste" placeholder="CSV または JSON を貼り付け"></textarea></label><button data-action="paste">貼り付けて読む</button><p id="status" role="status" aria-live="polite">${esc(ioStatus)}</p></div><div class="card"><h3>書き出し</h3><p>ときどきファイルに控えを残しておくと安心です。</p><div class="actions"><button class="primary" data-action="export-json">全部を JSON で保存</button><button data-action="copy-json">JSON のコピー</button></div>${backupPending?`<p>ファイルに保存できましたか？（ファイル アプリの ダウンロード を見てください）</p><div class="actions"><button data-action="backup-done">できた</button><button data-action="backup-not-yet">まだ</button></div>`:''}${copyFallback?`<label>長押しでコピーしてください<textarea id="copy-fallback" readonly rows="14">${esc(copyFallback)}</textarea></label>`:''}<p>保存した JSON は「ファイル」のダウンロード先で確かめてください。</p><h3>AI に相談する用の文</h3><div class="actions"><button data-action="copy-ai">文をコピー</button><button data-action="save-ai">文を保存</button></div><button data-action="export-csv">にとよんさんの道具の形の CSV を保存</button></div><div class="card"><h3>見本</h3><div class="sample-actions"><button data-action="sample-csv">見本の CSV を読み込む</button><button data-action="save-sample-csv">見本の CSV を保存</button><button data-action="sample-json">見本の JSON を読み込む</button><button data-action="save-sample-json">見本の JSON を保存</button></div></div>`}
 function renderHelp(){root.innerHTML=heading('使い方','はじめてでも、少しずつで大丈夫')+`<div class="card"><h3>3ステップで始める</h3><p>1. 「手持ち」の＋足すから、ポケモンを登録。<br>2. 朝に捕まえた子は「朝の記録」へ。<br>3. ときどき「出し入れ」から控えを保存。</p></div><div class="card"><h3>保存の注意</h3><p>データはこの iPhone の中だけに保存され、どこにも送られません。</p><p>Safari の共有ボタン→ホーム画面に追加 してから使ってください。ホーム画面から開いた手帳と Safari で開いた手帳は、別々の保存場所です。もう入れたデータを移すには、書き出し→読み込み。</p><p>しばらく開かないと、iPhone が保存を消すことがあります。ホーム画面に置くと消えにくくなります。</p><p>ときどき「全部を JSON で保存」でファイルに控えを。</p></div><div class="card"><h3>言葉の説明</h3><p>とくい：きのみ・食材・スキルなど、その子が得意なこと。<br>せいかく：おてつだいの得意・苦手が変わる。<br>サブスキル：レベルが上がると使える特技。金・青・白はゲームでの色分け。<br>食材確率・スキル確率：おてつだいで食材やスキルが出る目安。<br>おてつだいボーナス：一緒の子のおてつだいも速くなる。<br>最大所持数：寝ている間などに持てる数。<br>好きなきのみ：島で好まれるタイプのきのみはエナジーが2倍。</p></div><div class="card"><h3>評価の決め方</h3><p>攻略サイトでよく言われる目安をもとにした、この手帳の決め方です。最後はななちゃんが決めてOK。</p><div id="points"></div><p>Lv70・80の枠は半分。せいかくは得意に合う上昇＋2・下降−2、おてつだい速度は全員＋1または−1（重ねない）。6点以上は育成、2.5点以上はキープ、それ未満は送る候補。色違いは最低キープ。</p></div><div class="card"><h3>計算の前提</h3><p>げんき81以上、起きている15.5時間・睡眠8.5時間。スキルのエナジーは一部だけ、料理レベル・大成功・日曜の倍は含めません。食材の空欄は0個です。睡眠中の所持数とスキルは期待値による近似です。</p></div><div class="card"><h3>データの出どころとライセンス</h3>${data.meta.sources.map(s=>`<p>${esc(s.name)}：${esc(s.name.includes('Wiki')?'料理の日本語名の照合に使用（ライセンス表示なし・ページの文や絵は使っていない）':s.license)}<br><small>${esc(s.url)}</small></p>`).join('')}<p>PokeAPI sprites：画像の出どころ</p><p>この手帳は個人が作った物で、公式の物ではありません。ポケモンの名前と絵の権利は持ち主にあります。</p></div>`;$('#points').innerHTML=Object.entries(POINTS).map(([k,vals])=>`<details><summary>${names[k]}とくい</summary>${Object.entries(vals).map(([n,v])=>`<div>${esc(n)}：${v}点</div>`).join('')}</details>`).join('')}
 function render(){if(pendingStorage&&!editing()){reloadStored();notice(conflictMessage)}document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));updateBackup();if(view==='detail')return renderDetail(current);if(view==='form')return renderForm(current||undefined);if(view==='logform')return renderLogForm();if(view==='caught-choice'){let e=result(current);root.innerHTML=`${heading('評価が出ました')}<div class="card">${pic(current)} <strong>${esc(current.species)}</strong> ${badge(current)}<p>${esc(e.reason)}</p><div class="actions"><button class="primary" data-action="caught-keep">手持ちに入れる</button><button data-action="caught-send">送った（記録だけ残す）</button></div></div>`;return}({box:renderBox,logs:renderLogs,calc:renderCalc,io:renderIO,help:renderHelp}[tab])()}
-function readImport(text,kind){try{let mode=$('[name=mode]')?.value||'add';let r=(kind==='json'?importJSON:importCSV)(text,data,state,mode);const warnings=r.warnings.length?'\n分からなかった所：'+r.warnings.join('、'):'';if(r.readCount+(kind==='json'?r.readLogs:0)===0){ioStatus='読めた子が0体でした。何も変えていません'+warnings;render();return}if(mode==='replace'&&!confirm(`${r.readCount??r.state.pokemon.length}体・${r.readLogs??r.state.logs.length}件の記録で入れ替えます。今の${state.pokemon.length}体は消えます`)){ioStatus='入れ替えをやめました';render();return}state=r.state;ioStatus=save()?(mode==='replace'?`${r.readCount}体・${r.readLogs}件の記録に入れ替えました${warnings}`:`${r.added}体を足した・${r.logsAdded}件の記録${warnings}`):lastSaveMessage+warnings;render()}catch(e){ioStatus='読み込めませんでした：'+e.message;render()}}
+function readImport(text,kind){try{let mode=$('[name=mode]')?.value||'add';let r=(kind==='json'?importJSON:importCSV)(text,data,state,mode);const warnings=r.warnings.length?'\n分からなかった所：'+r.warnings.join('、'):'';if(r.readCount+(kind==='json'?r.readLogs:0)===0){ioStatus=r.warnings.join('、');render();return}if(mode==='replace'&&!confirm(`${r.readCount??r.state.pokemon.length}体・${r.readLogs??r.state.logs.length}件の記録で入れ替えます。今の${state.pokemon.length}体は消えます`)){ioStatus='入れ替えをやめました';render();return}state=r.state;ioStatus=save()?(mode==='replace'?`${r.readCount}体・${r.readLogs}件の記録に入れ替えました${warnings}`:`${r.added}体を足した・${r.logsAdded}件の記録${warnings}`):lastSaveMessage+warnings;render()}catch(e){ioStatus='読み込めませんでした：'+e.message;render()}}
 
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(!closeDraft())return;inputDirty=false;tab=b.dataset.tab;view='';calcResult=null;render();return}if(b.id==='backup-alert'){if(!closeDraft())return;tab='io';view='';render();return}let a=b.dataset.action,id=b.dataset.id,p=state.pokemon.find(x=>x.uid===id);if(!a)return;
 if(['back','cancel-form','cancel-log','calc-tab'].includes(a))inputDirty=false;

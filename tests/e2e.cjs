@@ -493,7 +493,103 @@ async function main() {
  await page.getByText(/古い記録の控えを残せなかったため保存を止めています/).waitFor();
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),storageKey),legacyText);
 
+ stage='25 空JSONの案内は1つ';
+ page.once('dialog',d=>d.accept());
+ await tab('出し入れ');
+ const emptyJSON={...exported,settings:{...exported.settings,selectedMembers:[]},pokemon:[],logs:[]};
+ for(const mode of ['add','replace']){
+   await page.locator('[name=mode]').selectOption(mode);
+   const previousStatus=await page.locator('#status').elementHandle();
+   await page.locator('input#json-file').setInputFiles({name:'empty.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(emptyJSON))});
+   await page.waitForFunction(node=>!node.isConnected,previousStatus);
+   await previousStatus.dispose();
+   await page.locator('#status').filter({hasText:'読めた子と朝の記録が0件でした。何も変えていません'}).waitFor();
+   assert.equal(await page.locator('#status').innerText(),'読めた子と朝の記録が0件でした。何も変えていません');
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),storageKey),legacyText);
+ }
+
+ // Each recovery case gets an isolated storage area and fault injection.
+ for(const failure of ['none','active-write','archive','conflict']){
+   stage=`26 壊れた保存の復旧 (${failure})`;
+   const recoveryContext=await browser.newContext({viewport:{width:390,height:664}});
+   const recovery=await recoveryContext.newPage();
+   recovery.on('pageerror',e=>errors.push(e.message));
+   try{
+     await recovery.goto(url,{waitUntil:'networkidle'});
+     await recovery.evaluate(key=>localStorage.setItem(key,'{'),storageKey);
+     if(failure!=='none')await recovery.addInitScript(failure=>{
+       const setItem=Storage.prototype.setItem;
+       let failed=false;
+       Storage.prototype.setItem=function(key,value){
+         const failArchive=failure==='archive'&&key.includes(':broken-');
+         const failActive=failure==='active-write'&&!failed&&key==='pokesleep-nana:v1'&&this.getItem(key)==='{';
+         if(failArchive||failActive){failed=true;throw new DOMException('容量不足','QuotaExceededError');}
+         return setItem.call(this,key,value);
+       };
+     },failure==='conflict'?'active-write':failure);
+     await recovery.reload({waitUntil:'networkidle'});
+     assert.equal(await recovery.locator('.pokemon-row').count(),0);
+     const archives=()=>recovery.evaluate(()=>Object.keys(localStorage).filter(key=>/^pokesleep-nana:v1:broken-\d{12}(?:-\d+)?$/.test(key)).map(key=>({key,value:localStorage.getItem(key)})));
+     if(failure==='archive'){
+       assert.deepEqual(await archives(),[]);
+       assert.equal(await recovery.evaluate(key=>localStorage.getItem(key),storageKey),'{');
+       assert.match(await recovery.locator('#save-error').innerText(),/控えを残せなかったため保存を止めています/);
+     }else{
+       assert.equal((await archives()).length,1);
+       assert.equal((await archives())[0].value,'{');
+       assert.equal(await recovery.locator('#state-notice').innerText(),'保存が壊れていたので、元の中身を別に残して空の手帳で始めました。控えの JSON を『全部入れ替える』で読むと戻せます');
+       if(failure==='none'){
+         assert.deepEqual(await recovery.evaluate(key=>JSON.parse(localStorage.getItem(key)).pokemon,storageKey),[]);
+         // A second corruption must retain both originals, even within one minute.
+         const firstArchive=(await archives())[0];
+         await recovery.evaluate(key=>localStorage.setItem(key,'{'),storageKey);
+         await recovery.reload({waitUntil:'networkidle'});
+         assert.equal((await archives()).length,2);
+         assert.ok((await archives()).some(a=>a.key===firstArchive.key&&a.value==='{'));
+       }else{
+         assert.equal(await recovery.evaluate(key=>localStorage.getItem(key),storageKey),'{');
+         assert.match(await recovery.locator('#save-error').innerText(),/空の手帳を保存できませんでした/);
+       }
+     }
+     if(failure==='conflict'){
+       await recovery.locator('[data-action=add]').click();
+       await recovery.locator('#species-search').fill('ぴかちゅう');
+       await recovery.locator('#species-results [data-species="ピカチュウ"]').click();
+       await recovery.locator('[name=nickname]').fill('競合で保存しない下書き');
+       const peer=await recoveryContext.newPage();
+       await peer.goto(url,{waitUntil:'networkidle'});
+       const remote={...exported,rev:0};
+       await peer.evaluate(({key,value})=>localStorage.setItem(key,value),{key:storageKey,value:JSON.stringify(remote)});
+       await recovery.getByText('別の画面で中身が変わりました。入力を閉じた後に読み直します',{exact:true}).waitFor();
+       await recovery.getByRole('button',{name:'保存して評価を見る',exact:true}).click();
+       await recovery.getByText('別の画面で中身が変わったので読み直しました。もう一度操作してください',{exact:true}).waitFor();
+       assert.deepEqual(await recovery.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey),remote,'退避後に別画面が保存したrev=0も上書きしない');
+       continue;
+     }
+     await recovery.locator('[data-tab=io]').click();
+     await recovery.locator('[name=mode]').selectOption('replace');
+     recovery.once('dialog',d=>d.accept());
+     await recovery.locator('input#json-file').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});
+     await recovery.locator('#status').filter({hasText:failure==='archive'?'保存を止めています':'件の記録に入れ替えました'}).waitFor();
+     if(failure==='archive'){
+       assert.equal(await recovery.evaluate(key=>localStorage.getItem(key),storageKey),'{','退避失敗時は原本を保持');
+       assert.match(await recovery.locator('#status').innerText(),/保存を止めています/);
+     }else{
+       const restored=await recovery.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey);
+       assert.deepEqual(strip(restored),strip(exported));
+       assert.equal(await recovery.locator('#save-error').isHidden(),true);
+       await recovery.reload({waitUntil:'networkidle'});
+       assert.deepEqual(strip(await recovery.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey)),strip(exported),'控えの復元後、再起動でも全項目を維持');
+       await recovery.locator('.pokemon-row').first().click();
+       await recovery.locator('[data-action=edit]').click();
+       await recovery.locator('[name=nickname]').fill('復旧後も保存できる');
+       await recovery.getByRole('button',{name:'保存して評価を見る',exact:true}).click();
+       assert.ok((await recovery.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey)).pokemon.some(p=>p.nickname==='復旧後も保存できる'));
+       assert.ok((await archives()).every(a=>a.value==='{'));
+     }
+   }finally{await recoveryContext.close();}
+ }
  assert.deepEqual(errors,[],'ブラウザのエラー');
- console.log('e2e: 全24段階成功');
+ console.log('e2e: 全26段階成功（壊れた保存の復旧は4条件）');
 }
 main().catch(e=>{console.error(`e2e: ${stage} 失敗: ${e.stack||e}`);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();if(server)server.kill();});

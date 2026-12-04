@@ -40,10 +40,23 @@ const logFingerprint = l => JSON.stringify([l.date,l.island,l.sleepType,l.score,
 function merge(current,incoming,mode) {
  if(mode==='replace')return copy(incoming);
  const result=copy(current),mapping=new Map();
- for(const p of incoming.pokemon){
-  const identity=fingerprint(p);
-  const sameContent=result.pokemon.find(x=>fingerprint(x)===identity);
-  if(sameContent){mapping.set(p.uid,sameContent.uid);continue;}
+ const currentIdentities=new Map(current.pokemon.map(p=>[p.uid,fingerprint(p)]));
+ const incomingIdentities=incoming.pokemon.map(p=>[p,fingerprint(p)]);
+ const matched=new Set();
+ // 同じ uid の個体を先に確保し、取り込み順で別の個体に割り当てられるのを防ぐ。
+ for(const [p,identity] of incomingIdentities){
+  if(currentIdentities.get(p.uid)!==identity)continue;
+  mapping.set(p.uid,p.uid);
+  matched.add(p.uid);
+ }
+ for(const [p,identity] of incomingIdentities){
+  if(mapping.has(p.uid))continue;
+  const sameContent=current.pokemon.find(x=>!matched.has(x.uid)&&currentIdentities.get(x.uid)===identity);
+  if(sameContent){
+   mapping.set(p.uid,sameContent.uid);
+   matched.add(sameContent.uid);
+   continue;
+  }
   const fresh=copy(p);
   if(result.pokemon.some(x=>x.uid===fresh.uid))fresh.uid=uid();
   result.pokemon.push(fresh);mapping.set(p.uid,fresh.uid);
