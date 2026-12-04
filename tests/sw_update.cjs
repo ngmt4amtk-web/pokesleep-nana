@@ -62,7 +62,7 @@ const server=http.createServer(async(req,res)=>{
  }
  assert.deepEqual(after,migrated);
  await page.locator('.box-list').getByText(nickname,{exact:true}).waitFor();
- assert.deepEqual(await page.evaluate(()=>caches.keys()),['pokesleep-nana-v5']);
+ assert.deepEqual(await page.evaluate(()=>caches.keys()),[require('fs').readFileSync(require('path').join(__dirname,'..','app','sw.js'),'utf8').match(/const CACHE='([^']+)'/)[1]]);
  const updatedSpecies=await page.evaluate(async()=>{
   const response=await fetch('./data/pokemon.json');
   return (await response.json()).find(p=>p.key==='Pikachu (Low Key)').nameJa;

@@ -28,7 +28,11 @@ function loadStored(){
   try{archiveStored(raw,'broken');}catch{blockRepair();return fresh;}
   archivedBrokenRaw=raw;
   startupNotice='保存が壊れていたので、元の中身を別に残して空の手帳で始めました。控えの JSON を『全部入れ替える』で読むと戻せます';
-  try{localStorage.setItem(key,JSON.stringify(fresh));archivedBrokenRaw=null;$('#save-error').hidden=true;}
+  try{
+   // 退避の間に別の画面が保存していたら、空の手帳で上書きせずそれを読み直す
+   const latest=localStorage.getItem(key);
+   if(latest!==raw&&latest!==null&&!loadStored.retried){startupNotice='';loadStored.retried=true;try{return loadStored();}finally{loadStored.retried=false;}}
+   localStorage.setItem(key,JSON.stringify(fresh));archivedBrokenRaw=null;$('#save-error').hidden=true;}
   catch{$('#save-error').textContent='空の手帳を保存できませんでした。空き容量を確かめてから、もう一度保存してください';$('#save-error').hidden=false;}
   return fresh;
  }
