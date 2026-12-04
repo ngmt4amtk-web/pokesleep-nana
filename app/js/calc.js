@@ -1,3 +1,5 @@
+import {ingredientOptions} from './ingredients.js';
+
 export const UNLOCK = [10, 25, 50, 70, 80];
 const common = {'ゆめのかけらボーナス':1.5,'げんき回復ボーナス':1.5,'リサーチEXPボーナス':1,'睡眠EXPボーナス':0.5};
 export const POINTS = {
@@ -34,7 +36,13 @@ export function daily(p,d,island='',bonusCount,randomFavorites=[]) {
  const ingRate=rate(s.ingRate,factor('ingredient',1.2,.8),a('食材確率アップS'),a('食材確率アップM'));
  const skillRate=rate(s.skillRate,factor('skill',1.2,.8),a('スキル確率アップS'),a('スキル確率アップM'));
  const slots=lv>=60?3:lv>=30?2:1, directIngredients={}, missing=[]; let avgIngredients=0;
- for(let i=0;i<slots;i++){let name=p.ingredients?.[i]||''; let item=s.ingredients.find(x=>x.nameJa===name);let count=item?.[`c${i+1}`]||0;if(!name||!count)missing.push(i+1);if(count){directIngredients[name]=(directIngredients[name]||0)+count/slots;avgIngredients+=count/slots;}}
+ for(let i=0;i<slots;i++){
+  const name=p.ingredients?.[i];
+  const item=ingredientOptions(s,i+1,d).find(x=>x.nameJa===name);
+  if(!item){missing.push(i+1);continue;}
+  directIngredients[name]=(directIngredients[name]||0)+item.count/slots;
+  avgIngredients+=item.count/slots;
+ }
  const berriesPerHelp=1+(['berry','all'].includes(s.specialty)?1:0)+a('きのみの数S');
  const carry=s.carryLimit+5*Math.max(0,s.evolutionCount)+6*(a('最大所持数アップS')+2*a('最大所持数アップM')+3*a('最大所持数アップL'));
  const awake=15.5*3600/interval, sleeping=8.5*3600/interval;

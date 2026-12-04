@@ -682,7 +682,7 @@
   {
     "key": "Pikachu (Low Key)",
     "id": 25,
-    "nameJa": "Pikachu（Low Key）",
+    "nameJa": "ピカチュウ（Low Key・データ未確定）",
     "type": "electric",
     "typeJa": "でんき",
     "berryJa": "ウブのみ",
@@ -802,7 +802,7 @@
   {
     "key": "Pikachu (Halloween2)",
     "id": 25,
-    "nameJa": "ピカチュウ（ハロウィン）",
+    "nameJa": "ピカチュウ（ハロウィン2）",
     "type": "electric",
     "typeJa": "でんき",
     "berryJa": "ウブのみ",
@@ -2800,7 +2800,7 @@
   {
     "key": "Eevee (Halloween2)",
     "id": 133,
-    "nameJa": "イーブイ（ハロウィン）",
+    "nameJa": "イーブイ（ハロウィン2）",
     "type": "normal",
     "typeJa": "ノーマル",
     "berryJa": "キーのみ",

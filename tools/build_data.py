@@ -23,8 +23,17 @@ for k,name in d['ingredients'].items():
  else: notes.append('食材値未対応: '+k)
 values={x['key']:x['value'] for x in ing}; save('ingredients.json',ing)
 ps=[]
+name_counts={}
 for p in js('nitoyon_src_data_pokemon.json'):
- k=p['name']; name=pok.get(k,k).replace(' (','（').replace(')','）'); typ=p['type']
+ k=p['name']; name=pok.get(k); typ=p['type']
+ if not name:
+  base, sep, form=k.partition(' (')
+  label=pok.get(base,base)
+  name=f'{label}（{form.removesuffix(")")}・データ未確定）' if sep else f'{label}（データ未確定）'
+ name=name.replace(' (','（').replace(')','）')
+ count=name_counts[name]=name_counts.get(name,0)+1
+ if count>1:
+  name=f'{name[:-1]}{count}）' if name.endswith('）') else f'{name}（{count}）'
  item=dict(key=k,id=p['id'],nameJa=name,type=typ,typeJa=d['types'][typ],berryJa=berries[typ],specialty={'Berries':'berry','Ingredients':'ingredient','Skills':'skill','All':'all'}[p['specialty']],skillKey=p['skill'],skillJa=skills.get(p['skill'],{}).get('name',p['skill']),freq=p['frequency'],ingRate=p['ingRate'],skillRate=p['skillRate'],carryLimit=p['carryLimit'],evolutionCount=p['evolutionCount'],isFullyEvolved=p['isFullyEvolved'],ingredients=[])
  for n in ('ing1','ing2','ing3'):
   if p.get(n) and p[n]['name'] != 'unknown':
@@ -32,6 +41,7 @@ for p in js('nitoyon_src_data_pokemon.json'):
  if 'mythIng' in p: item['mythIng']=p['mythIng']
  ps.append(item)
 assert len({p['key'] for p in ps})==len(ps)
+assert len({p['nameJa'] for p in ps})==len(ps)
 save('pokemon.json',ps)
 # The wiki's recipe list has one table per genre, in curry/salad/dessert order.
 w=read('wiki_レシピ一覧.html'); tables=re.findall(r'<table\b.*?</table>',w,re.S); wiki={}

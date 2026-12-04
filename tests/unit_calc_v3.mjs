@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {daily,team,recommend,evaluate} from '../app/js/calc.js';
+import {ingredientOptions} from '../app/js/ingredients.js';
 const data=Object.fromEntries(await Promise.all(['pokemon','meta','ingredients','recipes','fields'].map(async n=>[n,JSON.parse(await readFile(new URL(`../app/data/${n}.json`,import.meta.url)))])));
 const mon=(species,overrides={})=>({uid:species,species,level:10,nature:'',subskills:['','','','',''],ingredients:['','',''],skillLevel:1,...overrides});
 const settings={island:'ワカクサ本島',potSize:57,genre:'カレー',randomFavorites:[]};
@@ -24,6 +25,20 @@ assert.equal(/Infinity|NaN/.test(JSON.stringify(team([...unknown,known],data,set
 // 進化しない種の -1 は最大所持数を減らさない。
 assert.equal(daily(mon('カイロス'),data).carry,24);
 assert.equal(daily(mon('ミュウ'),data).carry,26);
+
+const mew=data.pokemon.find(p=>p.nameJa==='ミュウ');
+const egg='とくせんエッグ';
+for(const [index,count] of [2,4,6].entries()){
+ const slot=index+1;
+ assert.equal(ingredientOptions(mew,slot,data).find(item=>item.nameJa===egg)?.count,count);
+ const ingredients=['','',''];ingredients[index]=egg;
+ const result=daily(mon('ミュウ',{level:60,ingredients}),data);
+ assert.ok(Math.abs(result.directIngredients[egg]/(result.normalHelpCount*result.ingRate)-count/3)<1e-9);
+ assert.ok(!result.missing.includes(slot));
+}
+const fullMew=daily(mon('ミュウ',{level:60,ingredients:[egg,egg,egg]}),data);
+assert.deepEqual(fullMew.missing,[]);
+assert.ok(Math.abs(fullMew.directIngredients[egg]/(fullMew.normalHelpCount*fullMew.ingRate)-4)<1e-9);
 
 // オールの基本きのみ2個を、同一データでberryと比較。
 for(const name of ['ミュウ','ダークライ']){

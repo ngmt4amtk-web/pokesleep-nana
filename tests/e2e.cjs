@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const sample = name => path.join(root, 'app', 'samples', name);
 const out = path.join(__dirname, 'out');
-const strip = o => {o=structuredClone(o); delete o.exportedAt; delete o.settings.lastBackupAt; return o;};
+const strip = o => {o=structuredClone(o); delete o.exportedAt; delete o.rev; delete o.settings.lastBackupAt; return o;};
 let server, browser, stage = '準備';
 async function freePort() { return new Promise((resolve,reject)=>{ const s=net.createServer(); s.on('error',reject); s.listen(0,'127.0.0.1',()=>{const port=s.address().port;s.close(()=>resolve(port));}); }); }
 async function main() {
@@ -24,12 +24,28 @@ async function main() {
  const state = async()=>JSON.parse(await page.evaluate(()=>localStorage.getItem('pokesleep-nana:v1')));
  const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,'横スクロールがある');
  stage='1 開く'; await page.goto(url,{waitUntil:'networkidle'}); await noOverflow(); assert.deepEqual(errors,[]); await shot('01-open');
- stage='2 CSV'; await tab('出し入れ'); await page.locator('input[type=file][accept*="csv"]').setInputFiles(sample('sample.csv')); await page.waitForTimeout(300); assert.equal((await state()).pokemon.length,8); assert.match(await page.locator('.file-name').first().innerText(), /sample\.csv/); await shot('02-csv');
- stage='3 JSON 追加'; await page.locator('input[type=file][accept*="json"]').setInputFiles(sample('sample.json')); await page.waitForTimeout(300); assert.ok((await state()).pokemon.length>8); await shot('03-json');
+ stage='2 CSV'; await tab('出し入れ'); await page.locator('input#csv-file').setInputFiles(sample('sample.csv')); await page.waitForTimeout(300); assert.equal((await state()).pokemon.length,8); assert.match(await page.locator('.file-name').first().innerText(), /sample\.csv/); await shot('02-csv');
+ stage='3 JSON 追加'; await page.locator('input#json-file').setInputFiles(sample('sample.json')); await page.waitForTimeout(300); assert.ok((await state()).pokemon.length>8); await shot('03-json');
  stage='4 手持ち'; await tab('手持ち'); assert.ok(await page.getByText(/育成|キープ|送る/).count()>0); await page.locator('.pokemon-row').first().click(); assert.ok(await page.locator('#app h3').filter({hasText:'評価'}).locator('xpath=following-sibling::p[1]').innerText()); assert.equal(await page.locator('#app .slots').nth(1).locator('.locked').count(),2); assert.match(await page.locator('.facts').innerText(), /約29分ごと/); assert.equal(await page.locator('.facts').getByText('モーモーミルク',{exact:true}).count(),0); await shot('04-detail');
- stage='5 朝の記録'; const priorLog=await state(); await tab('朝の記録'); await page.locator('[data-action=new-log]').click(); await page.locator('[data-action=add-caught]').click(); await page.locator('#species-search').fill('ピカチュウ'); await page.getByText('ピカチュウ',{exact:true}).first().click(); await button('保存して評価を見る').click(); await button('手持ちに入れる').click(); await button('記録を保存').click(); const afterLog=await state(); assert.equal(afterLog.logs.length,priorLog.logs.length+1); assert.equal(afterLog.pokemon.length,priorLog.pokemon.length+1); assert.equal(afterLog.logs.at(-1).caught.length,1); await shot('05-log');
+ stage='5 朝の記録'; const priorLog=await state(); await tab('朝の記録'); await page.locator('[data-action=new-log]').click(); await page.locator('[data-action=add-caught]').click(); await page.locator('#species-search').fill('ぴかちゅう'); await page.getByText('ピカチュウ',{exact:true}).first().click(); await page.locator('#shiny').check(); await button('保存して評価を見る').click(); await button('手持ちに入れる').click(); await button('記録を保存').click(); const afterLog=await state(); assert.equal(afterLog.logs.length,priorLog.logs.length+1); assert.equal(afterLog.pokemon.length,priorLog.pokemon.length+1); assert.equal(afterLog.logs.at(-1).caught.length,1); assert.equal(afterLog.pokemon.at(-1).shiny,true); await shot('05-log');
+ await tab('手持ち');
+ await page.locator(`.pokemon-row[data-id="${afterLog.pokemon.at(-1).uid}"]`).click();
+ assert.match(await page.locator('#app').innerText(),/色違い/);
  stage='6 計算'; await tab('計算'); await page.locator('input[type=checkbox]').first().check(); await button('計算する').click(); assert.ok(await page.getByText(/週のエナジー/).count()>0); await shot('06-simulation'); await button('編成のおすすめ').click(); await button('おすすめを探す').click(); assert.ok(await page.getByText(/1組目|第1位|1位/).count()>0); await shot('06-team');
- stage='7 書き出し'; await tab('出し入れ'); const [download]=await Promise.all([page.waitForEvent('download'),button('全部を JSON で保存').click()]); const downloaded=path.join(out,'backup.json'); await download.saveAs(downloaded); const exported=JSON.parse(await fs.readFile(downloaded,'utf8')); assert.equal(exported.app,'pokesleep-nana'); assert.ok((await state()).settings.lastBackupAt,'JSON保存の成功で控え日時を更新'); await shot('07-export');
+ stage='7 書き出し'; await tab('出し入れ');
+ const beforeDownload=(await state()).settings.lastBackupAt;
+ const downloadJSON=async()=>(await Promise.all([page.waitForEvent('download'),button('全部を JSON で保存').click()]))[0];
+ const download=await downloadJSON();
+ assert.match(await page.locator('#app').innerText(),/ファイルに保存できましたか？/);
+ assert.match(await page.locator('#app').innerText(),/ファイル アプリの ダウンロード を見てください/);
+ assert.equal((await state()).settings.lastBackupAt,beforeDownload);
+ await shot('07-backup-confirm');
+ await button('まだ').click();
+ assert.equal((await state()).settings.lastBackupAt,beforeDownload);
+ await downloadJSON();
+ assert.equal((await state()).settings.lastBackupAt,beforeDownload);
+ await button('できた').click(); const downloaded=path.join(out,'backup.json'); await download.saveAs(downloaded); const exported=JSON.parse(await fs.readFile(downloaded,'utf8')); assert.equal(exported.app,'pokesleep-nana'); assert.ok((await state()).settings.lastBackupAt,'保存を確認して控え日時を更新');
+ assert.ok(Array.isArray(exported.settings.selectedMembers)); await shot('07-export');
  stage='8 再読み込み'; const before=await state(); await page.reload({waitUntil:'networkidle'}); const after=await state(); assert.deepEqual(strip(after),strip(before),'再読み込みで全項目を保持'); await shot('08-reload');
  stage='9 改変後の入れ替え';
  await tab('手持ち');
@@ -44,7 +60,7 @@ async function main() {
  assert.equal(modified.pokemon.length,exported.pokemon.length-1);
  assert.ok(modified.pokemon.some(p=>p.nickname==='復元前に変更した名前'));
  assert.notDeepEqual(strip(modified),strip(exported));
- await tab('出し入れ'); await page.locator('[name=mode]').selectOption('replace'); page.once('dialog',d=>{assert.match(d.message(),new RegExp(`${exported.pokemon.length}体・${exported.logs.length}件の記録で入れ替えます。今の${modified.pokemon.length}体は消えます`));return d.accept();}); await page.locator('input[type=file][accept*="json"]').setInputFiles(downloaded); await page.waitForTimeout(300); const replaced=await state(); assert.deepEqual(strip(replaced),strip(exported)); await shot('09-replace');
+ await tab('出し入れ'); await page.locator('[name=mode]').selectOption('replace'); page.once('dialog',d=>{assert.match(d.message(),new RegExp(`${exported.pokemon.length}体・${exported.logs.length}件の記録で入れ替えます。今の${modified.pokemon.length}体は消えます`));return d.accept();}); await page.locator('input#json-file').setInputFiles(downloaded); await page.waitForTimeout(300); const replaced=await state(); assert.deepEqual(strip(replaced),strip(exported)); await shot('09-replace');
  stage='10 小さい画面'; await page.setViewportSize({width:375,height:548}); await noOverflow(); await shot('10-small'); assert.deepEqual(errors,[],'ブラウザのエラー');
 
  stage='11 画面幅と表示';
@@ -203,12 +219,28 @@ async function main() {
  await page.locator('[data-action=copy-ai]').click();
  assert.equal((await state()).settings.lastBackupAt,backupAt,'AI文を控えに数えない');
  assert.match(await page.evaluate(()=>window.copiedText),/状態：手持ち|状態：送った/);
+ assert.match(await page.evaluate(()=>window.copiedText),/色違い/);
  const [csvDownload]=await Promise.all([page.waitForEvent('download'),page.locator('[data-action=export-csv]').click()]);
  await csvDownload.path();
  assert.equal((await state()).settings.lastBackupAt,backupAt,'にとよんCSVを控えに数えない');
  await page.locator('[data-action=copy-json]').click();
  assert.ok((await state()).settings.lastBackupAt);
  assert.deepEqual(strip(JSON.parse(await page.evaluate(()=>window.copiedText))),strip(await state()));
+
+ // ファイルを受け取った後の控え日時保存が失敗しても、次の書き出しは以前の日時を使う。
+ const confirmedBackupAt=(await state()).settings.lastBackupAt;
+ await downloadJSON();
+ await page.evaluate(()=>{
+   window.originalSetItem=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(){throw new DOMException('容量不足','QuotaExceededError');};
+ });
+ await button('できた').click();
+ assert.equal((await state()).settings.lastBackupAt,confirmedBackupAt);
+ await page.evaluate(()=>Storage.prototype.setItem=window.originalSetItem);
+ const afterFailedConfirmation=await downloadJSON();
+ const failedExport=JSON.parse(await fs.readFile(await afterFailedConfirmation.path(),'utf8'));
+ assert.equal(failedExport.settings.lastBackupAt,confirmedBackupAt);
+ await button('まだ').click();
 
  stage='15 0体の入れ替えを阻止';
  const invalidBefore=await state();
@@ -231,7 +263,7 @@ async function main() {
  assert.deepEqual(await state(),invalidBefore);
 
  stage='17 未確定データ・HTML注入・好きなきのみ';
- const unresolved=JSON.parse(await fs.readFile(path.join(root,'app/data/pokemon.json'),'utf8')).find(p=>!p.freq);
+ const unresolved=JSON.parse(await fs.readFile(path.join(root,'app/data/pokemon.json'),'utf8')).find(p=>!p.freq&&!p.nameJa.includes('未確定'));
  const fixture={...structuredClone(deleted),pokemon:[{...deleted.pokemon[0],uid:'unresolved',species:unresolved.nameJa,nickname:'<b>そのままの文字</b>',level:10,ingredients:['','',''],status:'手持ち'}],logs:[]};
  await tab('出し入れ');
  await page.locator('[name=mode]').selectOption('replace');
@@ -240,6 +272,8 @@ async function main() {
  await page.locator('[data-action=paste]').click();
  await tab('手持ち');
  assert.equal(await page.locator('.pokemon-row b').count(),0);
+ assert.match(await page.locator('.pokemon-row').innerText(),/データ未確定/);
+ await shot('17-unconfirmed');
  await page.locator('.pokemon-row').first().click();
  assert.match(await page.locator('#app').innerText(),/このポケモンはデータが未確定のため計算していません/);
  assert.doesNotMatch(await page.locator('#app').innerText(),/Infinity|NaN/);
@@ -247,8 +281,17 @@ async function main() {
  await button('食材シミュレーター').click();
  await page.locator('[name=member]').check();
  await button('計算する').click();
- assert.match(await page.locator('#calc-result').innerText(),/このポケモンはデータが未確定のため計算していません/);
+ assert.match(await page.locator('#calc-result').innerText(),/データ未確定のため外した子[:：].*そのままの文字/);
+ assert.doesNotMatch(await page.locator('#calc-result').innerText(),/週のエナジー/);
+ await button('編成のおすすめ').click();
+ await button('おすすめを探す').click();
+ assert.equal(await page.locator('.team-card').count(),0);
  assert.doesNotMatch(await page.locator('#calc-result').innerText(),/Infinity|NaN/);
+ await tab('手持ち');
+ await page.locator('[data-action=add]').click();
+ await page.locator('#species-search').fill(unresolved.nameJa);
+ assert.equal(await page.locator('#species-results [data-species]').filter({hasText:unresolved.nameJa}).count(),0);
+ await page.locator('[data-action=cancel-form]').click();
  await tab('出し入れ');
  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedText=text;}}}));
  await page.locator('[data-action=copy-ai]').click();
@@ -265,6 +308,16 @@ async function main() {
  await page.locator('[name=member]').first().check();
  await button('計算する').click();
  assert.deepEqual((await state()).settings.randomFavorites,['electric','water','grass']);
+ const selectedMembers=(await state()).settings.selectedMembers;
+ assert.ok(selectedMembers.length>0);
+ await button('編成のおすすめ').click();
+ await button('おすすめを探す').click();
+ await button('食材シミュレーター').click();
+ assert.deepEqual(await page.locator('[name=member]:checked').evaluateAll(inputs=>inputs.map(input=>input.value)),selectedMembers);
+ await page.reload({waitUntil:'networkidle'});
+ await tab('計算');
+ await button('食材シミュレーター').click();
+ assert.deepEqual(await page.locator('[name=member]:checked').evaluateAll(inputs=>inputs.map(input=>input.value)),selectedMembers);
  await tab('朝の記録');
  await page.locator('[data-action=new-log]').click();
  await page.locator('[name=island]').selectOption('ワカクサ本島');
@@ -315,7 +368,132 @@ async function main() {
    assert.deepEqual(await state(), deleted);
  }
  assert.ok(elapsed <= 2000, `60体の編成計算が2秒を超えた (${elapsed.toFixed(1)} ms)`);
+ stage='20 同一コンテキストの別画面';
+ const other=await context.newPage();
+ other.on('pageerror',e=>errors.push(e.message));
+ await other.goto(url,{waitUntil:'networkidle'});
+ const startPokemon=async (target,nickname)=>{
+   await target.locator('[data-action=add]').click();
+   await target.locator('#species-search').fill('ぴかちゅう');
+   await target.locator('#species-results [data-species="ピカチュウ"]').click();
+   await target.locator('#pokemon-form [name=nickname]').fill(nickname);
+ };
+ const savePokemon=target=>target.getByRole('button',{name:'保存して評価を見る',exact:true}).click();
+ const otherNickname=other.locator('#pokemon-form [name=nickname]');
+ await startPokemon(page,'別画面からの追加');
+ await savePokemon(page);
+ await other.locator('.pokemon-row').filter({hasText:'別画面からの追加'}).waitFor();
+ const closeDetail=()=>page.locator('[data-action=back]').click();
+ await closeDetail();
+ await startPokemon(other,'競合する下書き');
+ await startPokemon(page,'先に保存した子');
+ await savePokemon(page);
+ const updated=await state();
+ await other.getByText('別の画面で中身が変わりました。入力を閉じた後に読み直します',{exact:true}).waitFor();
+ assert.equal(await otherNickname.inputValue(),'競合する下書き','通知が入力途中のフォームを描き直さない');
+ await other.screenshot({path:path.join(out,'20-conflict-draft.png'),fullPage:true});
+ await savePokemon(other);
+ await other.getByText('別の画面で中身が変わったので読み直しました。もう一度操作してください',{exact:true}).waitFor();
+ assert.deepEqual(await state(),updated,'古い版の保存で上書きしない');
+ await other.locator('.pokemon-row').filter({hasText:'先に保存した子'}).waitFor();
+ assert.ok(!updated.pokemon.some(p=>p.nickname==='競合する下書き'));
+ await closeDetail();
+ await startPokemon(other,'破棄する下書き');
+ await startPokemon(page,'破棄後に見える子');
+ await savePokemon(page);
+ await other.getByText('別の画面で中身が変わりました。入力を閉じた後に読み直します',{exact:true}).waitFor();
+ assert.equal(await otherNickname.inputValue(),'破棄する下書き');
+ other.once('dialog',d=>d.accept());
+ await other.locator('[data-action=cancel-form]').click();
+ await other.locator('.pokemon-row').filter({hasText:'破棄後に見える子'}).waitFor();
+ await tab('出し入れ');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+   writeText:()=>new Promise(resolve=>{window.finishClipboardCopy=resolve;}),
+ }}));
+ await page.locator('[data-action=copy-json]').click();
+ await page.waitForFunction(()=>typeof window.finishClipboardCopy==='function');
+ await startPokemon(other,'コピー中に保存した子');
+ await savePokemon(other);
+ const afterOtherCopySave=await state();
+ await page.getByText('別の画面で中身が変わったので読み直しました。もう一度操作してください',{exact:true}).waitFor();
+ await page.evaluate(()=>window.finishClipboardCopy());
+ await page.locator('#status').filter({hasText:'控えを作った後に中身が変わりました。もう一度控えを作ってください'}).waitFor();
+ assert.deepEqual(await state(),afterOtherCopySave,'古い版のコピーで新しい版の控え日時を更新しない');
+ await other.close();
+
+ stage='21 記録のみの入れ替え';
+ const logOnly={...deleted,pokemon:[],logs:[{uid:'log-only',date:'2025-02-01',
+   island:'ワカクサ本島',sleepType:'',score:null,memo:'個体なしの記録',caught:[]}]};
+ await tab('出し入れ');
+ await page.locator('[name=mode]').selectOption('replace');
+ let replacePrompt;
+ page.once('dialog',dialog=>{replacePrompt=dialog.message();return dialog.accept();});
+ await page.locator('input#json-file').setInputFiles({name:'log-only.json',mimeType:'application/json',
+   buffer:Buffer.from(JSON.stringify(logOnly))});
+ await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).logs[0]?.uid==='log-only',storageKey);
+ assert.match(replacePrompt,/0体・1件の記録で入れ替えます/);
+ assert.deepEqual((await state()).pokemon,[]);
+ assert.deepEqual((await state()).logs,logOnly.logs);
+ await tab('朝の記録');
+ await page.getByText('個体なしの記録',{exact:true}).waitFor();
+
+ stage='22 起動時の古いデータ補正';
+ const legacy={...logOnly,logs:[{...logOnly.logs[0],date:null}],settings:{...logOnly.settings}};
+ delete legacy.rev;
+ delete legacy.settings.selectedMembers;
+ const legacyText=JSON.stringify(legacy);
+ await page.evaluate(({key,value})=>localStorage.setItem(key,value),{key:storageKey,value:legacyText});
+ await page.reload({waitUntil:'networkidle'});
+ const corrected=await state();
+ assert.equal(corrected.logs[0].date,'');
+ assert.deepEqual(corrected.settings.selectedMembers,[]);
+ assert.ok(Number.isSafeInteger(corrected.rev));
+ const beforeFix=await page.evaluate(()=>Object.keys(localStorage)
+   .filter(key=>key.includes('before-fix')).map(key=>localStorage.getItem(key)));
+ assert.ok(beforeFix.includes(legacyText),'補正する前の中身をそのまま退避する');
+ await tab('朝の記録');
+ await page.getByText('個体なしの記録',{exact:true}).waitFor();
+
+ stage='23 朝の記録保存を再試行';
+ await page.locator('[data-action=new-log]').click();
+ await page.locator('[data-action=add-caught]').click();
+ await page.locator('#species-search').fill('ぴかちゅう');
+ await page.locator('#species-results [data-species="ピカチュウ"]').click();
+ await button('保存して評価を見る').click();
+ await button('手持ちに入れる').click();
+ const beforeRetry=await state();
+ await page.evaluate(()=>{
+   window.originalSetItem=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(){throw new DOMException('容量不足','QuotaExceededError');};
+ });
+ await button('記録を保存').click();
+ assert.deepEqual(await state(),beforeRetry);
+ assert.equal(await page.locator('#log-form .caught-edit').count(),1);
+ await page.evaluate(()=>Storage.prototype.setItem=window.originalSetItem);
+ await button('記録を保存').click();
+ const retried=await state();
+ assert.equal(retried.pokemon.length,beforeRetry.pokemon.length+1);
+ assert.equal(retried.logs.length,beforeRetry.logs.length+1);
+ assert.deepEqual(retried.logs.at(-1).caught,[retried.pokemon.at(-1).uid]);
+
+ stage='24 旧データの退避失敗';
+ await page.evaluate(({key,value})=>localStorage.setItem(key,value),{key:storageKey,value:legacyText});
+ await page.addInitScript(()=>{
+   const originalSetItem=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(key,value){
+     if(key.includes('before-fix'))throw new DOMException('容量不足','QuotaExceededError');
+     return originalSetItem.call(this,key,value);
+   };
+ });
+ await page.reload({waitUntil:'networkidle'});
+ await tab('朝の記録');
+ await page.getByText('個体なしの記録',{exact:true}).waitFor();
+ await page.locator('[data-action=new-log]').click();
+ await button('記録を保存').click();
+ await page.getByText(/古い記録の控えを残せなかったため保存を止めています/).waitFor();
+ assert.equal(await page.evaluate(key=>localStorage.getItem(key),storageKey),legacyText);
+
  assert.deepEqual(errors,[],'ブラウザのエラー');
- console.log('e2e: 全19段階成功（2サイズ・全項目復元・保存失敗・未確定・朝の破棄を含む）');
+ console.log('e2e: 全24段階成功');
 }
 main().catch(e=>{console.error(`e2e: ${stage} 失敗: ${e.stack||e}`);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();if(server)server.kill();});
