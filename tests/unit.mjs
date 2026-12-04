@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { helpTime, rate, berryStrength, evaluate } from '../app/js/calc.js';
+import { helpTime, rate, berryStrength, evaluate, daily, team, recommend } from '../app/js/calc.js';
 import { importCSV, importJSON } from '../app/js/io.js';
 const data = Object.fromEntries(await Promise.all(['pokemon','meta','ingredients','recipes','fields'].map(async n => [n, JSON.parse(await readFile(new URL(`../app/data/${n}.json`, import.meta.url)))])));
 const empty = () => ({app:'pokesleep-nana', version:1, exportedAt:'2026-01-01T00:00:00.000Z', settings:{island:'ワカクサ本島',potSize:57,genre:'カレー',lastBackupAt:null},pokemon:[],logs:[]});
@@ -23,6 +23,34 @@ try {
   const a=evaluate(base,data), b=evaluate({...base,subskills:[],shiny:false},data);
   assert.equal(a.score,5.5);
   assert.equal(b.score,0);
+  const settings=empty().settings;
+  const bulbasaur={...base,ingredients:['あまいミツ']};
+  const day=daily(bulbasaur,data,settings.island);
+  close(day.directIngredients['あまいミツ'],day.normalHelpCount*day.ingRate*2);
+  close(day.magnetIngredients,day.skillCount*6);
+  close(Object.values(day.ingredients).reduce((sum,n)=>sum+n,0),day.directIngredients['あまいミツ']+day.magnetIngredients);
+  const week=team([bulbasaur],data,settings);
+  close(week.directIngredients['あまいミツ'],day.directIngredients['あまいミツ']*7);
+  close(week.magnetIngredients,day.magnetIngredients*7);
+  close(week.ingredients['あまいミツ'],day.ingredients['あまいミツ']*7);
+
+  const roster=data.pokemon.slice(0,60).map((species,i)=>({
+    ...base,uid:String(i),species:species.nameJa,level:60,
+    ingredients:[1,2,3].map(slot=>species.ingredients.find(item=>item[`c${slot}`])?.nameJa||''),
+    subskills:i<16?['おてつだいボーナス']:[],
+  }));
+  const started=performance.now();
+  const best=recommend(roster,data,settings);
+  const elapsed=performance.now()-started;
+  assert.ok(elapsed<1000,`60体のおすすめ編成に ${elapsed.toFixed(1)} ms`);
+  assert.equal(best.length,3);
+  for(const {arr,t} of best){
+    assert.equal(arr.length,5);
+    assert.ok(arr.every(p=>roster.indexOf(p)<16));
+    assert.deepEqual(t,team(arr,data,settings));
+  }
+  assert.ok(best[0].t.total>=best[1].t.total && best[1].t.total>=best[2].t.total);
+  console.log(`unit: 60体のおすすめ編成 ${elapsed.toFixed(1)} ms`);
   const original=imported.state;
   const roundtrip=importJSON(JSON.stringify(original),data,empty(),'replace').state;
   assert.deepEqual(roundtrip,original);

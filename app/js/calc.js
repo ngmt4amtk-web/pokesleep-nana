@@ -32,8 +32,8 @@ export function daily(p,d,island='',bonusCount) {
  const interval=helpTime(s.freq,lv,factor('speed',.9,1.075),a('おてつだいスピードS'),a('おてつだいスピードM'),bonusCount??ownBonus)*.45;
  const ingRate=rate(s.ingRate,factor('ingredient',1.2,.8),a('食材確率アップS'),a('食材確率アップM'));
  const skillRate=rate(s.skillRate,factor('skill',1.2,.8),a('スキル確率アップS'),a('スキル確率アップM'));
- const slots=lv>=60?3:lv>=30?2:1, ingredients={}, missing=[]; let avgIngredients=0;
- for(let i=0;i<slots;i++){let name=p.ingredients?.[i]||''; let item=s.ingredients.find(x=>x.nameJa===name);let count=item?.[`c${i+1}`]||0;if(!name||!count)missing.push(i+1);if(count){ingredients[name]=(ingredients[name]||0)+count/slots;avgIngredients+=count/slots;}}
+ const slots=lv>=60?3:lv>=30?2:1, directIngredients={}, missing=[]; let avgIngredients=0;
+ for(let i=0;i<slots;i++){let name=p.ingredients?.[i]||''; let item=s.ingredients.find(x=>x.nameJa===name);let count=item?.[`c${i+1}`]||0;if(!name||!count)missing.push(i+1);if(count){directIngredients[name]=(directIngredients[name]||0)+count/slots;avgIngredients+=count/slots;}}
  const berriesPerHelp=1+(s.specialty==='berry'?1:0)+a('きのみの数S');
  const carry=s.carryLimit+5*s.evolutionCount+6*(a('最大所持数アップS')+2*a('最大所持数アップM')+3*a('最大所持数アップL'));
  const awake=15.5*3600/interval, sleeping=8.5*3600/interval;
@@ -48,21 +48,74 @@ export function daily(p,d,island='',bonusCount) {
  const defaults={'Charge Strength S':[400,569,785,1083,1496,2066,3212], 'Charge Strength M':[880,1251,1726,2383,3290,4546,6858], 'Charge Strength S (Random)':[500,711.5,981.5,1354,1870,2582.5,4015], 'Charge Strength S Range':[500,711.5,981.5,1354,1870,2582.5,4015], 'Ingredient Magnet S':[6,8,11,14,17,21,24]};
  const val=(skillValues[s.skillKey]||defaults[s.skillKey]||[])[skillLevel-1]||0;
  const skillEnergy=s.skillKey?.startsWith('Charge Strength')?skillCount*val:0;
- for(const k of Object.keys(ingredients)) ingredients[k]*=normal*ingRate;
- if(s.skillKey==='Ingredient Magnet S' && val){for(const item of d.ingredients)ingredients[item.nameJa]=(ingredients[item.nameJa]||0)+skillCount*val/d.ingredients.length;}
- return {interval, helpCount:awake+sleeping, normalHelpCount:normal, ingRate,skillRate,carry,berries,berryEnergy,ingredients,missing,skillCount,skillEnergy,skillName:s.skillJa,skillKey:s.skillKey,favorite};
+ for(const k of Object.keys(directIngredients)) directIngredients[k]*=normal*ingRate;
+ const ingredients={...directIngredients};
+ const isMagnet=s.skillKey==='Ingredient Magnet S' && val;
+ const magnetIngredients=isMagnet?skillCount*val:0;
+ if(isMagnet){for(const item of d.ingredients)ingredients[item.nameJa]=(ingredients[item.nameJa]||0)+magnetIngredients/d.ingredients.length;}
+ return {interval, helpCount:awake+sleeping, normalHelpCount:normal, ingRate,skillRate,carry,berries,berryEnergy,ingredients,directIngredients,magnetIngredients,missing,skillCount,skillEnergy,skillName:s.skillJa,skillKey:s.skillKey,favorite};
+}
+function cookingSetup(d,settings) {
+ const items=Object.fromEntries(d.ingredients.map(x=>[x.key,x]));
+ const genre={'カレー':'curry','サラダ':'salad','デザート':'dessert'}[settings.genre]||settings.genre; const pot=Math.max(1,Number(settings.potSize)||57);
+ const recipes=d.recipes.filter(r=>r.genre===genre && r.total>0 && r.total<=pot).sort((a,b)=>b.baseEnergy-a.baseEnergy)
+  .map(r=>({...r,ingredients:r.ingredients.map(ing=>({...ing,name:items[ing.key]?.nameJa}))}));
+ return {pot,recipes,ingredients:[...d.ingredients].sort((a,b)=>b.value-a.value)};
+}
+function teamResult(members,{pot,recipes,ingredients}) {
+ const weekly={}, directIngredients={};
+ let berryEnergy=0,skillEnergy=0,magnetIngredients=0;
+ for(const member of members){
+  berryEnergy+=member.berryEnergy*7;
+  skillEnergy+=member.skillEnergy*7;
+  magnetIngredients+=member.magnetIngredients*7;
+  for(const [name,n] of Object.entries(member.ingredients)) weekly[name]=(weekly[name]||0)+n*7;
+  for(const [name,n] of Object.entries(member.directIngredients)) directIngredients[name]=(directIngredients[name]||0)+n*7;
+ }
+ const remaining=Object.fromEntries(Object.entries(weekly).map(([k,v])=>[k,Math.floor(v+1e-9)]));
+ const meals=[]; let cookingEnergy=0;
+ for(let i=0;i<21;i++){
+  const recipe=recipes.find(r=>r.ingredients.every(ing=>(remaining[ing.name]||0)>=ing.amount));
+  if(recipe){for(const ing of recipe.ingredients)remaining[ing.name]-=ing.amount;meals.push({name:recipe.nameJa,energy:recipe.baseEnergy});cookingEnergy+=recipe.baseEnergy;}
+  else {let space=pot, energy=0;for(const item of ingredients){const take=Math.min(space,remaining[item.nameJa]||0);remaining[item.nameJa]=(remaining[item.nameJa]||0)-take;space-=take;energy+=take*item.value;if(!space)break;}meals.push({name:'ごちゃまぜ',energy});cookingEnergy+=energy;}
+ }
+ return {members, ingredients:weekly, directIngredients,magnetIngredients,dailyIngredients:Object.fromEntries(Object.entries(weekly).map(([k,v])=>[k,v/7])),remaining,meals,berryEnergy,skillEnergy,cookingEnergy,total:berryEnergy+skillEnergy+cookingEnergy};
 }
 export function team(pokemon,d,settings) {
- const island=settings.island||'', bonusCount=pokemon.filter(p=>active(p,'おてつだいボーナス')).length;
- const members=pokemon.map(p=>daily(p,d,island,bonusCount)).filter(Boolean), weekly={}; let berryEnergy=0,skillEnergy=0;
- for(const x of members){berryEnergy+=x.berryEnergy*7;skillEnergy+=x.skillEnergy*7;for(const [name,n] of Object.entries(x.ingredients))weekly[name]=(weekly[name]||0)+n*7;}
- const remaining=Object.fromEntries(Object.entries(weekly).map(([k,v])=>[k,Math.floor(v+1e-9)])); const items=Object.fromEntries(d.ingredients.map(x=>[x.key,x]));
- const genre={'カレー':'curry','サラダ':'salad','デザート':'dessert'}[settings.genre]||settings.genre; const pot=Math.max(1,Number(settings.potSize)||57);
- const recipes=d.recipes.filter(r=>r.genre===genre && r.total>0 && r.total<=pot).sort((a,b)=>b.baseEnergy-a.baseEnergy); const meals=[]; let cookingEnergy=0;
- for(let i=0;i<21;i++){
-  const recipe=recipes.find(r=>r.ingredients.every(ing=>(remaining[items[ing.key]?.nameJa]||0)>=ing.amount));
-  if(recipe){for(const ing of recipe.ingredients)remaining[items[ing.key].nameJa]-=ing.amount;meals.push({name:recipe.nameJa,energy:recipe.baseEnergy});cookingEnergy+=recipe.baseEnergy;}
-  else {let space=pot, energy=0;for(const item of [...d.ingredients].sort((a,b)=>b.value-a.value)){const take=Math.min(space,remaining[item.nameJa]||0);remaining[item.nameJa]=(remaining[item.nameJa]||0)-take;space-=take;energy+=take*item.value;if(!space)break;}meals.push({name:'ごちゃまぜ',energy});cookingEnergy+=energy;}
+ const bonusCount=pokemon.filter(p=>active(p,'おてつだいボーナス')).length;
+ const members=pokemon.map(p=>daily(p,d,settings.island||'',bonusCount)).filter(Boolean);
+ return teamResult(members,cookingSetup(d,settings));
+}
+
+export function recommend(pokemon,d,settings) {
+ if(!pokemon.length) return [];
+ const cooking=cookingSetup(d,settings), island=settings.island||'';
+ const candidates=pokemon.map(p=>({p,bonus:Number(active(p,'おてつだいボーナス')),dailyByBonus:new Map()}));
+ const bonuses=candidates.filter(x=>x.bonus);
+ const resultFor=(entries,bonusCount)=>teamResult(entries.map(entry=>{
+  if(!entry.dailyByBonus.has(bonusCount)) entry.dailyByBonus.set(bonusCount,daily(entry.p,d,island,bonusCount));
+  return entry.dailyByBonus.get(bonusCount);
+ }).filter(Boolean),cooking);
+ const ranked=candidates.map(entry=>({entry,score:resultFor([entry],entry.bonus).total}))
+  .sort((a,b)=>b.score-a.score);
+ const pool=[...bonuses,...ranked.map(x=>x.entry).filter(x=>!x.bonus)]
+  .slice(0,Math.max(12,Math.min(16,bonuses.length)));
+ const size=Math.min(5,pool.length), selected=[], best=[];
+ function choose(start,bonusCount){
+  if(selected.length===size){
+   const t=resultFor(selected,bonusCount);
+   const position=best.findIndex(x=>t.total>x.t.total);
+   if(position>=0) best.splice(position,0,{arr:selected.map(x=>x.p),t});
+   else if(best.length<3) best.push({arr:selected.map(x=>x.p),t});
+   if(best.length>3) best.pop();
+   return;
+  }
+  for(let i=start;i<=pool.length-(size-selected.length);i++){
+   selected.push(pool[i]);
+   choose(i+1,bonusCount+pool[i].bonus);
+   selected.pop();
+  }
  }
- return {members, ingredients:weekly, dailyIngredients:Object.fromEntries(Object.entries(weekly).map(([k,v])=>[k,v/7])),remaining,meals,berryEnergy,skillEnergy,cookingEnergy,total:berryEnergy+skillEnergy+cookingEnergy};
+ choose(0,0);
+ return best;
 }
