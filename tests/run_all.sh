@@ -1,0 +1,10 @@
+#!/bin/sh
+# 全部の試験を順に走らせる。引数に住所を渡すと e2e はその住所で走る（無ければ手元で配信）
+set -e
+cd "$(dirname "$0")/.."
+node tests/unit.mjs
+node tests/unit_calc_v3.mjs
+node tests/unit_io_v3.mjs
+node tests/e2e.cjs "$@"
+node tests/sw_update.cjs
+echo "全部の試験が通った"

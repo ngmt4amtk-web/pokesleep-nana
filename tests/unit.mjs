@@ -44,9 +44,11 @@ try {
   const elapsed=performance.now()-started;
   assert.ok(elapsed<1000,`60体のおすすめ編成に ${elapsed.toFixed(1)} ms`);
   assert.equal(best.length,3);
+  const ranked=roster.map(p=>({p,score:team([p],data,settings).total})).sort((a,b)=>b.score-a.score);
+  const allowed=[...ranked.slice(0,12),...ranked.slice(12).filter(x=>x.p.subskills.includes('おてつだいボーナス'))].slice(0,16).map(x=>x.p);
   for(const {arr,t} of best){
     assert.equal(arr.length,5);
-    assert.ok(arr.every(p=>roster.indexOf(p)<16));
+    assert.ok(arr.every(p=>allowed.includes(p)));
     assert.deepEqual(t,team(arr,data,settings));
   }
   assert.ok(best[0].t.total>=best[1].t.total && best[1].t.total>=best[2].t.total);

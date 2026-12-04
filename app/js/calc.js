@@ -21,12 +21,13 @@ export function evaluate(p,d) {
  const n=getNature(p,d), match={berry:['speed'],ingredient:['ingredient','speed'],skill:['skill','speed'],all:[]}[s?.specialty]||[];
  const effect=(v)=>match.includes(v)?2:v==='speed'?1:0;
  const ns=n ? effect(n.up)-effect(n.down):0; score+=ns;
- const auto=score>=6?'育成':score>=2.5?'キープ':'送る'; const adjusted=p.shiny&&auto==='送る'?'キープ':auto;
- const reason=(terms.sort((a,b)=>b.points-a.points).slice(0,2).map(t=>`${t.name}（Lv${t.level}）`).join('と') || '得点になるサブスキルはまだありません')+(ns?`。せいかくは${natureText(n)}で${ns>0?'合っています':'少し苦手です'}`:'')+(p.shiny&&auto==='送る'?'。色違いなのでキープ':'')+'。';
- return {score, auto:adjusted, decision:p.decision&&p.decision!=='auto'?p.decision:adjusted, reason, terms, natureScore:ns};
+ const auto=score>=6?'育成':score>=2.5?'キープ':'送る候補'; const adjusted=p.shiny&&auto==='送る候補'?'キープ':auto;
+ const reason=(terms.sort((a,b)=>b.points-a.points).slice(0,2).map(t=>`${t.name}（Lv${t.level}）`).join('と') || '得点になるサブスキルはまだありません')+(ns?`。せいかくは${natureText(n)}で${ns>0?'合っています':'少し苦手です'}`:'')+(p.shiny&&auto==='送る候補'?'。色違いなのでキープ':'')+'。';
+ return {score, auto:adjusted, decision:p.decision&&p.decision!=='auto'?(p.decision==='送る'?'送る候補':p.decision):adjusted, reason, terms, natureScore:ns};
 }
-export function daily(p,d,island='',bonusCount) {
- const s=speciesOf(p,d); if(!s)return null;
+export const calculable = (p,d) => { const s=speciesOf(p,d); return !!s && Number.isFinite(s.freq) && s.freq>0; };
+export function daily(p,d,island='',bonusCount,randomFavorites=[]) {
+ const s=speciesOf(p,d); if(!calculable(p,d))return null;
  const lv=Math.max(1,Number(p.level)||1), n=getNature(p,d), factor=(kind,up,down)=>n?.up===kind?up:n?.down===kind?down:1;
  const a=name=>Number(active(p,name)); const ownBonus=a('おてつだいボーナス');
  const interval=helpTime(s.freq,lv,factor('speed',.9,1.075),a('おてつだいスピードS'),a('おてつだいスピードM'),bonusCount??ownBonus)*.45;
@@ -34,13 +35,14 @@ export function daily(p,d,island='',bonusCount) {
  const skillRate=rate(s.skillRate,factor('skill',1.2,.8),a('スキル確率アップS'),a('スキル確率アップM'));
  const slots=lv>=60?3:lv>=30?2:1, directIngredients={}, missing=[]; let avgIngredients=0;
  for(let i=0;i<slots;i++){let name=p.ingredients?.[i]||''; let item=s.ingredients.find(x=>x.nameJa===name);let count=item?.[`c${i+1}`]||0;if(!name||!count)missing.push(i+1);if(count){directIngredients[name]=(directIngredients[name]||0)+count/slots;avgIngredients+=count/slots;}}
- const berriesPerHelp=1+(s.specialty==='berry'?1:0)+a('きのみの数S');
- const carry=s.carryLimit+5*s.evolutionCount+6*(a('最大所持数アップS')+2*a('最大所持数アップM')+3*a('最大所持数アップL'));
+ const berriesPerHelp=1+(['berry','all'].includes(s.specialty)?1:0)+a('きのみの数S');
+ const carry=s.carryLimit+5*Math.max(0,s.evolutionCount)+6*(a('最大所持数アップS')+2*a('最大所持数アップM')+3*a('最大所持数アップL'));
  const awake=15.5*3600/interval, sleeping=8.5*3600/interval;
  const holding=ingRate*avgIngredients+(1-ingRate)*berriesPerHelp;
  const normalNight=Math.min(sleeping,holding>0?carry/holding:sleeping), normal=awake+normalNight, after=sleeping-normalNight;
  const berries=normal*(1-ingRate)*berriesPerHelp+after*berriesPerHelp;
- const favorite=d.fields.find(x=>x.nameJa===island)?.favoriteTypes?.includes(s.type)||false;
+ const field=d.fields.find(x=>x.nameJa===island);
+ const favorite=(field?.random?randomFavorites:field?.favoriteTypes)?.includes(s.type)||false;
  const berryEnergy=berries*berryStrength(d.meta.berryBaseStrength[s.type]||0,lv)*(favorite?2:1);
  const skillCount=awake*skillRate+Math.min(s.specialty==='skill'||s.specialty==='all'?2:1,normalNight*skillRate);
  const skillLevel=Math.max(1,Math.min(7,Number(p.skillLevel)||1));
@@ -82,24 +84,26 @@ function teamResult(members,{pot,recipes,ingredients}) {
  return {members, ingredients:weekly, directIngredients,magnetIngredients,dailyIngredients:Object.fromEntries(Object.entries(weekly).map(([k,v])=>[k,v/7])),remaining,meals,berryEnergy,skillEnergy,cookingEnergy,total:berryEnergy+skillEnergy+cookingEnergy};
 }
 export function team(pokemon,d,settings) {
- const bonusCount=pokemon.filter(p=>active(p,'おてつだいボーナス')).length;
- const members=pokemon.map(p=>daily(p,d,settings.island||'',bonusCount)).filter(Boolean);
+ const valid=pokemon.filter(p=>calculable(p,d));
+ const bonusCount=valid.filter(p=>active(p,'おてつだいボーナス')).length;
+ const members=valid.map(p=>daily(p,d,settings.island||'',bonusCount,settings.randomFavorites)).filter(Boolean);
  return teamResult(members,cookingSetup(d,settings));
 }
 
 export function recommend(pokemon,d,settings) {
  if(!pokemon.length) return [];
  const cooking=cookingSetup(d,settings), island=settings.island||'';
- const candidates=pokemon.map(p=>({p,bonus:Number(active(p,'おてつだいボーナス')),dailyByBonus:new Map()}));
- const bonuses=candidates.filter(x=>x.bonus);
+ const candidates=pokemon.filter(p=>calculable(p,d)).map(p=>({p,bonus:Number(active(p,'おてつだいボーナス')),dailyByBonus:new Map()}));
  const resultFor=(entries,bonusCount)=>teamResult(entries.map(entry=>{
-  if(!entry.dailyByBonus.has(bonusCount)) entry.dailyByBonus.set(bonusCount,daily(entry.p,d,island,bonusCount));
+  if(!entry.dailyByBonus.has(bonusCount)) entry.dailyByBonus.set(bonusCount,daily(entry.p,d,island,bonusCount,settings.randomFavorites));
   return entry.dailyByBonus.get(bonusCount);
  }).filter(Boolean),cooking);
  const ranked=candidates.map(entry=>({entry,score:resultFor([entry],entry.bonus).total}))
   .sort((a,b)=>b.score-a.score);
- const pool=[...bonuses,...ranked.map(x=>x.entry).filter(x=>!x.bonus)]
-  .slice(0,Math.max(12,Math.min(16,bonuses.length)));
+ // 上位12体を必ず残し、その外のおてつだいボーナス持ちを個体点順に足す。
+ const top=ranked.slice(0,12).map(x=>x.entry);
+ const pool=[...top,...ranked.slice(12).filter(x=>x.entry.bonus).map(x=>x.entry)].slice(0,16);
+ if(!pool.length) return [];
  const size=Math.min(5,pool.length), selected=[], best=[];
  function choose(start,bonusCount){
   if(selected.length===size){
